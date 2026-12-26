@@ -40,17 +40,246 @@ fieldset label{position:relative;cursor:pointer;margin:0}fieldset span{display:g
 #warning{display:block;color:var(--ink);margin-bottom:16px}.remove{margin-bottom:16px;background:none;text-decoration:underline;font-size:14px}h2{overflow-wrap:anywhere}
 .rule{display:flex;align-items:center;justify-content:space-between;gap:5px;flex-wrap:wrap;padding:9px 0;border-bottom:1px solid #f3e5df}.rule button{padding:8px 10px;font-size:14px}.rule .discard{background:#fff5f4;color:#a52b3b;border:1px solid #f0ced2}details{padding:10px 0}summary{cursor:pointer;color:var(--ink);font-weight:bold;padding:10px 0}.rule:last-of-type{margin-bottom:10px}
 .gift>div:first-child,.item,.item>div{min-width:0;overflow-wrap:anywhere}.gift>div:last-child{flex-shrink:0}.heading{flex-wrap:wrap}dialog p{overflow-wrap:anywhere}.pets{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.pets legend{margin-bottom:8px}.pets label span{height:auto;aspect-ratio:1;background:#fff5eb;border-radius:20px}.pets label:nth-of-type(3n+2) span{background:#f2edff}.pets label:nth-of-type(3n) span{background:#eaf8f3}.pets svg{display:block;width:88%;margin:auto}.pets input{height:100%;z-index:1}.pets input:checked+span{background:var(--soft);box-shadow:inset 0 0 0 3px var(--ink)}.pets input:checked+span:after{content:"✓";position:absolute;right:0;bottom:0;border-radius:50%;width:19px;height:19px;line-height:19px;font-size:13px;background:var(--ink);color:white;text-align:center}.miniPet svg{width:2em;vertical-align:middle}#kids svg{width:42px}.hero svg{width:27%;max-width:98px}
-.sounds{background:var(--soft);border-radius:18px;padding:6px 14px;margin:12px 0}.sounds label{font-weight:bold;color:var(--ink)}#soundOn{appearance:none;-webkit-appearance:none;cursor:pointer;position:relative;width:54px;height:31px;min-height:0;border:0;border-radius:40px;background:#837d83;padding:0;margin:0}#soundOn:checked{background:var(--ink)}#soundOn:before{content:"";position:absolute;top:4px;left:4px;width:23px;height:23px;border-radius:50%;background:white}#soundOn:checked:before{left:27px}#volume{display:block;padding:0;accent-color:var(--ink);margin:0}#samples button{flex:1;background:white;font-size:14px;padding:5px 1px}#samples .row{gap:4px;margin:6px 0}#audioMsg{color:var(--ink)}#note{white-space:pre-line;text-align:center;font-weight:bold}.minicard{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;width:100%;background:white;border-radius:14px;margin-top:9px;gap:2px;padding:9px 12px;font-size:15px}.minicard small{color:var(--ink)}.miniIntro{background:var(--soft);border-radius:16px;padding:10px 14px;font-size:14px}.giftselect{display:block;width:100%;border:1px solid var(--ink);border-radius:12px;background:white}.miniTitle{margin:15px 0 4px;font-size:17px}.grid[role=button]{cursor:pointer;touch-action:manipulation}.grid:focus-visible{outline:3px solid var(--ink)}.pick{display:flex;justify-content:space-between;align-items:center;gap:5px;width:100%;margin:9px 0;padding:12px;flex-wrap:wrap}.stepper{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;gap:8px;align-items:center;margin:8px 0}.stepper input{text-align:center;font-weight:bold}.stepper button{font-size:20px;padding:5px}.hint{display:block;margin:7px auto 0}#box .primary{color:white;background:var(--ink)}#box .primary:disabled{opacity:.55}#box:has(.pick) form>.row:last-child button:first-child{display:none}#box:has(.pick) .primary{width:100%}.addtask{width:100%;background:var(--soft);border:1px dashed var(--ink);color:var(--ink);margin:3px 0 8px;border-radius:15px}.units{display:flex;flex-wrap:wrap;gap:4px}.units button{font-size:14px;padding:5px 10px}.rule,.pick,#calc{overflow-wrap:anywhere}.rule>div:first-child{min-width:0}#taskUnit[readonly]{background:#eee}</style>
+.sounds{background:var(--soft);border-radius:18px;padding:6px 14px;margin:12px 0}.sounds label{font-weight:bold;color:var(--ink)}#soundOn{appearance:none;-webkit-appearance:none;cursor:pointer;position:relative;width:54px;height:31px;min-height:0;border:0;border-radius:40px;background:#837d83;padding:0;margin:0}#soundOn:checked{background:var(--ink)}#soundOn:before{content:"";position:absolute;top:4px;left:4px;width:23px;height:23px;border-radius:50%;background:white}#soundOn:checked:before{left:27px}#volume{display:block;padding:0;accent-color:var(--ink);margin:0}#samples button{flex:1;background:white;font-size:14px;padding:5px 1px}#samples .row{gap:4px;margin:6px 0}#audioMsg{color:var(--ink)}#note{white-space:pre-line;text-align:center;font-weight:bold}.minicard{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;width:100%;background:white;border-radius:14px;margin-top:9px;gap:2px;padding:9px 12px;font-size:15px}.minicard small{color:var(--ink)}.miniIntro{background:var(--soft);border-radius:16px;padding:10px 14px;font-size:14px}.giftselect{display:block;width:100%;border:1px solid var(--ink);border-radius:12px;background:white}.miniTitle{margin:15px 0 4px;font-size:17px}.grid[role=button]{cursor:pointer;touch-action:manipulation}.grid:focus-visible{outline:3px solid var(--ink)}.pick{display:flex;justify-content:space-between;align-items:center;gap:5px;width:100%;margin:9px 0;padding:12px;flex-wrap:wrap}.stepper{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;gap:8px;align-items:center;margin:8px 0}.stepper input{text-align:center;font-weight:bold}.stepper button{font-size:20px;padding:5px}.hint{display:block;margin:7px auto 0}#box .primary{color:white;background:var(--ink)}#box .primary:disabled{opacity:.55}#box:has(.pick) form>.row:last-child button:first-child{display:none}#box:has(.pick) .primary{width:100%}.addtask{width:100%;background:var(--soft);border:1px dashed var(--ink);color:var(--ink);margin:3px 0 8px;border-radius:15px}.units{display:flex;flex-wrap:wrap;gap:4px}.units button{font-size:14px;padding:5px 10px}.rule,.pick,#calc{overflow-wrap:anywhere}.rule>div:first-child{min-width:0}#taskUnit[readonly]{background:#eee}#familyButton{width:100%;background:var(--soft);margin-top:8px;font-size:15px}.family button:not(.row button){display:block;margin:9px 0;width:100%}.family hr{border:0;border-top:1px dashed #d9c3cc;margin:18px 0}.family [role=alert]{color:#a42343}.family{overflow-wrap:anywhere}.family input{font-size:16px}.family p{margin:12px 0}</style>
 </head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
 <symbol id="face" viewBox="0 0 100 96"><g fill="#603c37"><ellipse cx="35" cy="62" rx="3" ry="4"/><ellipse cx="65" cy="62" rx="3" ry="4"/><path d="M46 66Q50 63 54 66L50 70Z"/></g><path d="M42 70Q45 76 50 70Q55 76 58 70" stroke="#603c37" fill="none" stroke-width="2.7" stroke-linecap="round"/><g fill="#ffb3b5"><ellipse cx="24" cy="70" rx="7" ry="4"/><ellipse cx="76" cy="70" rx="7" ry="4"/></g></symbol>
 <symbol id="pet0" viewBox="0 0 100 96"><path fill="ivory" stroke="#70453f" stroke-width="3" d="M25 40C1 -2 36 -14 42 33L56 32C64 -15 99 1 75 40C107 64 88 92 50 92C10 92 -6 64 25 40Z"/><path d="M27 16L33 31M74 17L66 31" stroke="#ffafba" stroke-linecap="round" stroke-width="8"/><use href="#face" width="100" height="96"/><path fill="#f36c8d" d="M71 32Q51 14 56 43L71 39Q91 55 86 25Z"/><circle cx="71" cy="36" r="5" fill="#ffca5a"/></symbol>
 <symbol id="pet1" viewBox="0 0 100 96"><path fill="#fff9ec" stroke="#62404b" stroke-width="3" d="M12 49L13 16Q16 8 37 31Q50 28 63 31Q86 8 87 16L88 49C116 106 -16 106 12 49Z"/><path fill="#d1bcf4" d="M19 39L19 22L31 34M81 39L81 22L69 34M39 32Q43 55 47 32M53 32Q57 55 61 32"/><use href="#face" width="100" height="96"/><path d="M17 64L3 61M17 71L4 75M83 64L97 61M83 71L96 75" stroke="#62404b" stroke-width="2.5"/></symbol>
 <symbol id="pet2" viewBox="0 0 100 96"><path d="M10 61C10 37 24 23 50 23S90 37 90 61C93 83 74 92 50 92S7 83 10 61Z" fill="#fff5d9" stroke="#633f40" stroke-width="3" stroke-linejoin="round"/><path d="M26 31C13 20 0 45 3 65Q8 83 21 61L29 38M74 31C87 20 100 45 97 65Q92 83 79 61L71 38" fill="#edaf71" stroke="#633f40" stroke-width="3" stroke-linejoin="round"/><path d="M36 26Q28 8 46 18Q55 2 58 19Q77 13 65 29" fill="#fff5d9" stroke="#633f40" stroke-width="2.5" stroke-linejoin="round"/><ellipse cx="50" cy="72" rx="15" ry="11" fill="#fffdf6" stroke="#633f40" stroke-width="0"/><ellipse cx="34" cy="60" rx="4.4" ry="5.5" fill="#563338" stroke="#633f40" stroke-width="0"/><ellipse cx="66" cy="60" rx="4.4" ry="5.5" fill="#563338" stroke="#633f40" stroke-width="0"/><ellipse cx="33" cy="58" rx="1.6" ry="1.6" fill="white" stroke="#633f40" stroke-width="0"/><ellipse cx="64.8" cy="58" rx="1.6" ry="1.6" fill="white" stroke="#633f40" stroke-width="0"/><ellipse cx="23" cy="71" rx="6.6" ry="4" fill="#ffa8a6" stroke="#633f40" stroke-width="0"/><ellipse cx="77" cy="71" rx="6.6" ry="4" fill="#ffa8a6" stroke="#633f40" stroke-width="0"/><path d="M42 70Q45 77 50 70Q55 77 58 70" fill="none" stroke="#633f40" stroke-width="2.3" stroke-linejoin="round"/><path d="M45 66Q50 63 55 66Q50 74 45 66" fill="#593538" stroke="#633f40" stroke-width="0" stroke-linejoin="round"/><g transform="translate(75 34)"><circle transform="rotate(0)" cy="-7" r="5.5" fill="#ff85a4"/><circle transform="rotate(72)" cy="-7" r="5.5" fill="#ff85a4"/><circle transform="rotate(144)" cy="-7" r="5.5" fill="#ff85a4"/><circle transform="rotate(216)" cy="-7" r="5.5" fill="#ff85a4"/><circle transform="rotate(288)" cy="-7" r="5.5" fill="#ff85a4"/><ellipse cx="0" cy="0" rx="5" ry="5" fill="#ffe589" stroke="#633f40" stroke-width="0"/></g></symbol><symbol id="pet3" viewBox="0 0 100 96"><ellipse cx="22" cy="30" rx="16" ry="16" fill="#edaf71" stroke="#633f40" stroke-width="3"/><ellipse cx="78" cy="30" rx="16" ry="16" fill="#edaf71" stroke="#633f40" stroke-width="3"/><ellipse cx="22" cy="30" rx="9" ry="9" fill="#ffb5ab" stroke="#633f40" stroke-width="0"/><ellipse cx="78" cy="30" rx="9" ry="9" fill="#ffb5ab" stroke="#633f40" stroke-width="0"/><path d="M10 61C10 37 24 23 50 23S90 37 90 61C93 83 74 92 50 92S7 83 10 61Z" fill="#edaf71" stroke="#633f40" stroke-width="3" stroke-linejoin="round"/><ellipse cx="50" cy="71" rx="15" ry="12" fill="#fff5d9" stroke="#633f40" stroke-width="0"/><ellipse cx="34" cy="60" rx="4.4" ry="5.5" fill="#563338" stroke="#633f40" stroke-width="0"/><ellipse cx="66" cy="60" rx="4.4" ry="5.5" fill="#563338" stroke="#633f40" stroke-width="0"/><ellipse cx="33" cy="58" rx="1.6" ry="1.6" fill="white" stroke="#633f40" stroke-width="0"/><ellipse cx="64.8" cy="58" rx="1.6" ry="1.6" fill="white" stroke="#633f40" stroke-width="0"/><ellipse cx="23" cy="71" rx="6.6" ry="4" fill="#ffa8a6" stroke="#633f40" stroke-width="0"/><ellipse cx="77" cy="71" rx="6.6" ry="4" fill="#ffa8a6" stroke="#633f40" stroke-width="0"/><path d="M42 70Q45 77 50 70Q55 77 58 70" fill="none" stroke="#633f40" stroke-width="2.3" stroke-linejoin="round"/><path d="M45 66Q50 63 55 66Q50 74 45 66" fill="#593538" stroke="#633f40" stroke-width="0" stroke-linejoin="round"/><path d="M38 27L31 11L44 17L50 5L57 17L69 11L63 27Z" fill="#ffdb60" stroke="#633f40" stroke-width="2" stroke-linejoin="round"/></symbol><symbol id="pet4" viewBox="0 0 100 96"><ellipse cx="22" cy="28" rx="16" ry="16" fill="#594350" stroke="#633f40" stroke-width="0"/><ellipse cx="78" cy="28" rx="16" ry="16" fill="#594350" stroke="#633f40" stroke-width="0"/><path d="M10 61C10 37 24 23 50 23S90 37 90 61C93 83 74 92 50 92S7 83 10 61Z" fill="#fffdf6" stroke="#633f40" stroke-width="3" stroke-linejoin="round"/><ellipse cx="33" cy="58" rx="11" ry="13" fill="#634d58" stroke="#633f40" stroke-width="0"/><ellipse cx="67" cy="58" rx="11" ry="13" fill="#634d58" stroke="#633f40" stroke-width="0"/><ellipse cx="34" cy="60" rx="4.4" ry="5.5" fill="#563338" stroke="#633f40" stroke-width="0"/><ellipse cx="66" cy="60" rx="4.4" ry="5.5" fill="#563338" stroke="#633f40" stroke-width="0"/><ellipse cx="33" cy="58" rx="1.6" ry="1.6" fill="white" stroke="#633f40" stroke-width="0"/><ellipse cx="64.8" cy="58" rx="1.6" ry="1.6" fill="white" stroke="#633f40" stroke-width="0"/><ellipse cx="23" cy="71" rx="6.6" ry="4" fill="#ffa8a6" stroke="#633f40" stroke-width="0"/><ellipse cx="77" cy="71" rx="6.6" ry="4" fill="#ffa8a6" stroke="#633f40" stroke-width="0"/><path d="M42 70Q45 77 50 70Q55 77 58 70" fill="none" stroke="#633f40" stroke-width="2.3" stroke-linejoin="round"/><path d="M45 66Q50 63 55 66Q50 74 45 66" fill="#593538" stroke="#633f40" stroke-width="0" stroke-linejoin="round"/><ellipse cx="34" cy="59" rx="2" ry="2" fill="#fffdf6" stroke="#633f40" stroke-width="0"/><ellipse cx="66" cy="59" rx="2" ry="2" fill="#fffdf6" stroke="#633f40" stroke-width="0"/><path d="M50 26Q29 27 30 11Q45 9 50 23Q52 4 70 7Q69 24 50 26Z" fill="#9ed781" stroke="#633f40" stroke-width="2" stroke-linejoin="round"/></symbol><symbol id="pet5" viewBox="0 0 100 96"><path d="M10 61C10 37 24 23 50 23S90 37 90 61C93 83 74 92 50 92S7 83 10 61Z" fill="#ffe174" stroke="#633f40" stroke-width="3" stroke-linejoin="round"/><path d="M36 26Q28 8 46 18Q55 2 58 19Q77 13 65 29" fill="#ffe174" stroke="#633f40" stroke-width="2.5" stroke-linejoin="round"/><ellipse cx="34" cy="60" rx="4.4" ry="5.5" fill="#563338" stroke="#633f40" stroke-width="0"/><ellipse cx="66" cy="60" rx="4.4" ry="5.5" fill="#563338" stroke="#633f40" stroke-width="0"/><ellipse cx="33" cy="58" rx="1.6" ry="1.6" fill="white" stroke="#633f40" stroke-width="0"/><ellipse cx="64.8" cy="58" rx="1.6" ry="1.6" fill="white" stroke="#633f40" stroke-width="0"/><ellipse cx="23" cy="71" rx="6.6" ry="4" fill="#ffa8a6" stroke="#633f40" stroke-width="0"/><ellipse cx="77" cy="71" rx="6.6" ry="4" fill="#ffa8a6" stroke="#633f40" stroke-width="0"/><ellipse cx="50" cy="69" rx="10" ry="6" fill="#ffad56" stroke="#633f40" stroke-width="2"/><path d="M40 69Q50 67 60 69" fill="none" stroke="#633f40" stroke-width="1.6" stroke-linejoin="round"/></symbol><symbol id="pet6" viewBox="0 0 100 96"><path d="M12 49L10 9Q21 7 37 28Q50 23 63 28Q79 7 90 9L88 49Q107 78 50 93Q-7 78 12 49Z" fill="#ff9f57" stroke="#633f40" stroke-width="3" stroke-linejoin="round"/><path d="M17 37L16 17L30 32M83 37L84 17L70 32" fill="#ffe0c1" stroke="#633f40" stroke-width="0" stroke-linejoin="round"/><path d="M10 60Q32 46 50 65Q68 46 90 60Q98 79 50 91Q2 79 10 60" fill="#fffdf6" stroke="#633f40" stroke-width="0" stroke-linejoin="round"/><ellipse cx="34" cy="60" rx="4.4" ry="5.5" fill="#563338" stroke="#633f40" stroke-width="0"/><ellipse cx="66" cy="60" rx="4.4" ry="5.5" fill="#563338" stroke="#633f40" stroke-width="0"/><ellipse cx="33" cy="58" rx="1.6" ry="1.6" fill="white" stroke="#633f40" stroke-width="0"/><ellipse cx="64.8" cy="58" rx="1.6" ry="1.6" fill="white" stroke="#633f40" stroke-width="0"/><ellipse cx="23" cy="71" rx="6.6" ry="4" fill="#ffa8a6" stroke="#633f40" stroke-width="0"/><ellipse cx="77" cy="71" rx="6.6" ry="4" fill="#ffa8a6" stroke="#633f40" stroke-width="0"/><path d="M42 70Q45 77 50 70Q55 77 58 70" fill="none" stroke="#633f40" stroke-width="2.3" stroke-linejoin="round"/><path d="M45 66Q50 63 55 66Q50 74 45 66" fill="#593538" stroke="#633f40" stroke-width="0" stroke-linejoin="round"/></symbol><symbol id="pet7" viewBox="0 0 100 96"><ellipse cx="20" cy="38" rx="18" ry="20" fill="#b1bfdb" stroke="#633f40" stroke-width="3"/><ellipse cx="80" cy="38" rx="18" ry="20" fill="#b1bfdb" stroke="#633f40" stroke-width="3"/><ellipse cx="20" cy="39" rx="12" ry="13" fill="#ffc7c5" stroke="#633f40" stroke-width="0"/><ellipse cx="80" cy="39" rx="12" ry="13" fill="#ffc7c5" stroke="#633f40" stroke-width="0"/><path d="M10 61C10 37 24 23 50 23S90 37 90 61C93 83 74 92 50 92S7 83 10 61Z" fill="#c4d2ea" stroke="#633f40" stroke-width="3" stroke-linejoin="round"/><ellipse cx="34" cy="60" rx="4.4" ry="5.5" fill="#563338" stroke="#633f40" stroke-width="0"/><ellipse cx="66" cy="60" rx="4.4" ry="5.5" fill="#563338" stroke="#633f40" stroke-width="0"/><ellipse cx="33" cy="58" rx="1.6" ry="1.6" fill="white" stroke="#633f40" stroke-width="0"/><ellipse cx="64.8" cy="58" rx="1.6" ry="1.6" fill="white" stroke="#633f40" stroke-width="0"/><ellipse cx="23" cy="71" rx="6.6" ry="4" fill="#ffa8a6" stroke="#633f40" stroke-width="0"/><ellipse cx="77" cy="71" rx="6.6" ry="4" fill="#ffa8a6" stroke="#633f40" stroke-width="0"/><path d="M42 70Q45 77 50 70Q55 77 58 70" fill="none" stroke="#633f40" stroke-width="2.3" stroke-linejoin="round"/><path d="M45 66Q50 63 55 66Q50 74 45 66" fill="#593538" stroke="#633f40" stroke-width="0" stroke-linejoin="round"/><ellipse cx="50" cy="64" rx="6" ry="8" fill="#61424b" stroke="#633f40" stroke-width="0"/><g transform="translate(73 28)"><circle transform="rotate(0)" cy="-7" r="5.5" fill="#ff85a4"/><circle transform="rotate(72)" cy="-7" r="5.5" fill="#ff85a4"/><circle transform="rotate(144)" cy="-7" r="5.5" fill="#ff85a4"/><circle transform="rotate(216)" cy="-7" r="5.5" fill="#ff85a4"/><circle transform="rotate(288)" cy="-7" r="5.5" fill="#ff85a4"/><ellipse cx="0" cy="0" rx="5" ry="5" fill="#ffe589" stroke="#633f40" stroke-width="0"/></g></symbol><symbol id="pet8" viewBox="0 0 100 96"><path d="M10 61C10 37 24 23 50 23S90 37 90 61C93 83 74 92 50 92S7 83 10 61Z" fill="#a8df9c" stroke="#633f40" stroke-width="3" stroke-linejoin="round"/><ellipse cx="27" cy="33" rx="17" ry="18" fill="#a8df9c" stroke="#633f40" stroke-width="3"/><ellipse cx="73" cy="33" rx="17" ry="18" fill="#a8df9c" stroke="#633f40" stroke-width="3"/><ellipse cx="27" cy="35" rx="12" ry="13" fill="#fffdf6" stroke="#633f40" stroke-width="0"/><ellipse cx="73" cy="35" rx="12" ry="13" fill="#fffdf6" stroke="#633f40" stroke-width="0"/><ellipse cx="27" cy="35" rx="5" ry="6" fill="#57373b" stroke="#633f40" stroke-width="0"/><ellipse cx="73" cy="35" rx="5" ry="6" fill="#57373b" stroke="#633f40" stroke-width="0"/><ellipse cx="29" cy="33" rx="1.8" ry="1.8" fill="#fffdf6" stroke="#633f40" stroke-width="0"/><ellipse cx="71" cy="33" rx="1.8" ry="1.8" fill="#fffdf6" stroke="#633f40" stroke-width="0"/><ellipse cx="50" cy="75" rx="30" ry="14" fill="#e4f6bb" stroke="#633f40" stroke-width="0"/><ellipse cx="22" cy="60" rx="7" ry="4" fill="#ffa69d" stroke="#633f40" stroke-width="0"/><ellipse cx="78" cy="60" rx="7" ry="4" fill="#ffa69d" stroke="#633f40" stroke-width="0"/><path d="M33 61Q50 77 67 61" fill="none" stroke="#633f40" stroke-width="3" stroke-linejoin="round"/><ellipse cx="46" cy="54" rx="1.5" ry="1.6" fill="#634044" stroke="#633f40" stroke-width="0"/><ellipse cx="54" cy="54" rx="1.5" ry="1.6" fill="#634044" stroke="#633f40" stroke-width="0"/></symbol><symbol id="pet9" viewBox="0 0 100 96"><path d="M32 14Q49 -4 66 14Q92 10 89 34Q108 49 91 64Q95 86 72 85Q50 103 28 85Q5 86 9 64Q-8 49 11 34Q8 10 32 14Z" fill="#db7f47" stroke="#633f40" stroke-width="3" stroke-linejoin="round"/><ellipse cx="24" cy="36" rx="10" ry="10" fill="#ffc360" stroke="#633f40" stroke-width="2"/><ellipse cx="76" cy="36" rx="10" ry="10" fill="#ffc360" stroke="#633f40" stroke-width="2"/><ellipse cx="50" cy="57" rx="34" ry="31" fill="#ffda7c" stroke="#633f40" stroke-width="2.5"/><ellipse cx="50" cy="70" rx="16" ry="11" fill="#fff5d9" stroke="#633f40" stroke-width="0"/><ellipse cx="34" cy="60" rx="4.4" ry="5.5" fill="#563338" stroke="#633f40" stroke-width="0"/><ellipse cx="66" cy="60" rx="4.4" ry="5.5" fill="#563338" stroke="#633f40" stroke-width="0"/><ellipse cx="33" cy="58" rx="1.6" ry="1.6" fill="white" stroke="#633f40" stroke-width="0"/><ellipse cx="64.8" cy="58" rx="1.6" ry="1.6" fill="white" stroke="#633f40" stroke-width="0"/><ellipse cx="23" cy="71" rx="6.6" ry="4" fill="#ffa8a6" stroke="#633f40" stroke-width="0"/><ellipse cx="77" cy="71" rx="6.6" ry="4" fill="#ffa8a6" stroke="#633f40" stroke-width="0"/><path d="M42 70Q45 77 50 70Q55 77 58 70" fill="none" stroke="#633f40" stroke-width="2.3" stroke-linejoin="round"/><path d="M45 66Q50 63 55 66Q50 74 45 66" fill="#593538" stroke="#633f40" stroke-width="0" stroke-linejoin="round"/></symbol><symbol id="pet10" viewBox="0 0 100 96"><ellipse cx="22" cy="30" rx="16" ry="16" fill="#ffc18b" stroke="#633f40" stroke-width="3"/><ellipse cx="78" cy="30" rx="16" ry="16" fill="#ffc18b" stroke="#633f40" stroke-width="3"/><ellipse cx="22" cy="30" rx="9" ry="9" fill="#ffb5ab" stroke="#633f40" stroke-width="0"/><ellipse cx="78" cy="30" rx="9" ry="9" fill="#ffb5ab" stroke="#633f40" stroke-width="0"/><path d="M10 61C10 37 24 23 50 23S90 37 90 61C93 83 74 92 50 92S7 83 10 61Z" fill="#fffdf6" stroke="#633f40" stroke-width="3" stroke-linejoin="round"/><path d="M12 61Q12 24 46 25Q43 50 12 61M88 61Q88 24 54 25Q57 50 88 61" fill="#ffc18b" stroke="#633f40" stroke-width="0" stroke-linejoin="round"/><ellipse cx="34" cy="60" rx="4.4" ry="5.5" fill="#563338" stroke="#633f40" stroke-width="0"/><ellipse cx="66" cy="60" rx="4.4" ry="5.5" fill="#563338" stroke="#633f40" stroke-width="0"/><ellipse cx="33" cy="58" rx="1.6" ry="1.6" fill="white" stroke="#633f40" stroke-width="0"/><ellipse cx="64.8" cy="58" rx="1.6" ry="1.6" fill="white" stroke="#633f40" stroke-width="0"/><ellipse cx="23" cy="71" rx="6.6" ry="4" fill="#ffa8a6" stroke="#633f40" stroke-width="0"/><ellipse cx="77" cy="71" rx="6.6" ry="4" fill="#ffa8a6" stroke="#633f40" stroke-width="0"/><path d="M42 70Q45 77 50 70Q55 77 58 70" fill="none" stroke="#633f40" stroke-width="2.3" stroke-linejoin="round"/><path d="M45 66Q50 63 55 66Q50 74 45 66" fill="#593538" stroke="#633f40" stroke-width="0" stroke-linejoin="round"/><ellipse cx="46" cy="77" rx="3" ry="4" fill="#fffdf6" stroke="#633f40" stroke-width="1.5"/><ellipse cx="54" cy="77" rx="3" ry="4" fill="#fffdf6" stroke="#633f40" stroke-width="1.5"/><path d="M50 26Q29 27 30 11Q45 9 50 23Q52 4 70 7Q69 24 50 26Z" fill="#9ed781" stroke="#633f40" stroke-width="2" stroke-linejoin="round"/></symbol><symbol id="pet11" viewBox="0 0 100 96"><path d="M13 47L12 14Q25 14 33 32Q50 25 67 32Q75 14 88 14L87 47C106 107 -6 107 13 47Z" fill="#fffdf6" stroke="#633f40" stroke-width="3" stroke-linejoin="round"/><path d="M40 35L50 3L60 35Z" fill="#ffda66" stroke="#633f40" stroke-width="2.5" stroke-linejoin="round"/><path d="M46 17L55 21M43 25L58 31" fill="none" stroke="#633f40" stroke-width="1.6" stroke-linejoin="round"/><path d="M22 45Q26 22 51 33Q73 25 81 42Q72 57 55 42Q40 59 22 45Z" fill="#c5a9f6" stroke="#633f40" stroke-width="2" stroke-linejoin="round"/><ellipse cx="34" cy="60" rx="4.4" ry="5.5" fill="#563338" stroke="#633f40" stroke-width="0"/><ellipse cx="66" cy="60" rx="4.4" ry="5.5" fill="#563338" stroke="#633f40" stroke-width="0"/><ellipse cx="33" cy="58" rx="1.6" ry="1.6" fill="white" stroke="#633f40" stroke-width="0"/><ellipse cx="64.8" cy="58" rx="1.6" ry="1.6" fill="white" stroke="#633f40" stroke-width="0"/><ellipse cx="23" cy="71" rx="6.6" ry="4" fill="#ffa8a6" stroke="#633f40" stroke-width="0"/><ellipse cx="77" cy="71" rx="6.6" ry="4" fill="#ffa8a6" stroke="#633f40" stroke-width="0"/><path d="M42 70Q45 77 50 70Q55 77 58 70" fill="none" stroke="#633f40" stroke-width="2.3" stroke-linejoin="round"/><path d="M45 66Q50 63 55 66Q50 74 45 66" fill="#593538" stroke="#633f40" stroke-width="0" stroke-linejoin="round"/><g transform="translate(74 36)"><circle transform="rotate(0)" cy="-7" r="5.5" fill="#ff85a4"/><circle transform="rotate(72)" cy="-7" r="5.5" fill="#ff85a4"/><circle transform="rotate(144)" cy="-7" r="5.5" fill="#ff85a4"/><circle transform="rotate(216)" cy="-7" r="5.5" fill="#ff85a4"/><circle transform="rotate(288)" cy="-7" r="5.5" fill="#ff85a4"/><ellipse cx="0" cy="0" rx="5" ry="5" fill="#ffe589" stroke="#633f40" stroke-width="0"/></g></symbol><symbol id="star" viewBox="0 0 56 56"><path d="M28 4 L36 18 L52 21 L40 33 L43 50 L28 42 L13 50 L16 33 L4 21 L20 18 Z" stroke-linejoin="round" stroke="currentColor" stroke-width="5" fill="currentColor"/><path d="M28 9 L35 21 L47 23 L37 32 L39 45 L28 39 L17 45 L19 32 L9 23 L21 21 Z" fill="none" stroke="white" stroke-width="1.1" stroke-dasharray="2.6 1.7" opacity=".88"/></symbol></svg>
-<main><noscript><p>ここではスタンプを押せません。Macでファイルをダウンロードして、ChromeかSafariで開いてね。</p></noscript><header>✿ ぺたっと！<button onclick="settings()">⚙ 設定</button></header><div class="row members"><small id="count"></small><button id="addMember" onclick="profile()">＋ メンバーを追加</button></div><nav id="kids"></nav><section id="card"></section><nav id="tabs"></nav><div id="list"></div><footer><small id="status"></small><br><button onclick="reset()">このメンバーのデータをリセット</button></footer></main>
+<main><noscript><p>ここではスタンプを押せません。Macでファイルをダウンロードして、ChromeかSafariで開いてね。</p></noscript><header>✿ ぺたっと！<button onclick="settings()">⚙ 設定</button></header><button id="familyButton" onclick="familyPanel()">☁ 家族で同期</button><div class="row members"><small id="count"></small><button id="addMember" onclick="profile()">＋ メンバーを追加</button></div><nav id="kids"></nav><section id="card"></section><nav id="tabs"></nav><div id="list"></div><footer><small id="status"></small><br><button onclick="reset()">このメンバーのデータをリセット</button></footer></main>
 <dialog id="box"></dialog><div id="note" role="status"></div>
 <script>
 const $=id=>document.getElementById(id), key='petatto-v1:'+new URL('.',location.href).pathname,names=['🐰 メンバー1','🐱 メンバー2'],acts=[['📝 プリント',1,'枚'],['📚 勉強',30,'分'],['🎹 ピアノ',15,'分'],['🧹 お手伝い',10,'分'],['🏋️ スクワット',20,'回']],gifts=['🎮 ゲーム10分','📺 アニメ1話','💖 シール1枚','🍨 アイス','🛍️ 好きな文房具'],tabs=['スタンプ','交換所','きろく','履歴'];
+const localKey=key, linkKey=key+'family-v1',copyKey=key+'backup-v1'
+let link=null,remote=null,session=null,loading=false,sending=false,problem='',clash=false,done=false,ready=false
+function checked(raw){
+ const list=JSON.parse(raw)
+ function need(x){if(!x)throw Error('format')}
+ const num=(x,min=1,max=1e12)=>Number.isSafeInteger(x)&&x>=min&&x<=max
+ const str=x=>typeof x==='string'&&x.length<=256
+ need(Array.isArray(list)&&list.length&&list.length<=6)
+ for(const m of list){
+  need(str(m.nick)&&num(m.color,0,5)&&num(m.avatar,0,11)&&num(m.goal,1,90)&&Array.isArray(m.log))
+  need(Array.isArray(m.prices)&&m.prices.length===5&&m.prices.every(n=>num(n)))
+  for(const field of ['custom','rules','rewards','removed'])need(m[field]==null||Array.isArray(m[field]))
+  for(const x of m.custom||[])need(str(x.name)&&str(x.unit)&&marks.includes(x.icon)&&num(x.base))
+  for(const r of m.rules||[])need(Array.isArray(r)&&r.length===2&&r.every(n=>num(n)))
+  for(const x of m.rewards||[])need(str(x.name)&&giftIcons.includes(x.icon)&&num(x.price))
+  if(m.volume!=null)need(num(m.volume,0,100))
+  for(const e of m.log){
+   need(num(e.time,0,9e15))
+   if(e.cost){need(num(e.cost)&&str(e.title??gifts[e.g])&&e.a==null);continue}
+   need(num(e.a,-1,4+(m.custom||[]).length)&&num(e.n))
+   for(const field of ['amount','unit','award'])if(e[field]!=null)need(num(e[field]))
+   if(e.a>=5)need(num(e.amount))
+   if(e.task!=null)need(str(e.task)&&!/[<>]/.test(e.task))
+  }
+  need(balance(m))
+ }
+ return list
+}
+function readLink(){try{const l=JSON.parse(localStorage.getItem(linkKey));if(l&&l.uid&&l.payload){data=checked(l.payload);link=l}}catch{problem='前回の同期情報を読み込めません。バックアップを確認してください。'}}
+function persistFamily(payload){
+ if(!link){localStorage.setItem(localKey,payload);return}
+ const next={...link,payload,dirty:true}
+ localStorage.setItem(linkKey,JSON.stringify(next));link=next
+ syncStatus();flush()
+}
+function syncStatus(){
+ const label=problem?'同期を確認':clash?'記録を選択':sending?'送信中…':loading?'接続中…':!link?'家族で同期':link.dirty?'未送信あり':ready?'同期中':'端末に保存中'
+ $('familyButton').textContent='☁ '+label
+ $('status').textContent=problem||(clash?'ほかの端末でも変更がありました。上の「記録を選択」を開いてね。':link?(link.dirty?'この端末に保存済み。未送信の変更があります。':ready?'家族の記録を同期中':'再接続後に同期します'):'このブラウザ内だけに保存')
+}
+function summaryOf(arr){return arr.map(m=>clean(m.nick)+'（履歴 '+m.log.length+'件）').join('、')}
+function backupLocal(){localStorage.setItem(copyKey,JSON.stringify(data))}
+function exportData(saved=false){
+ const raw=saved?localStorage.getItem(copyKey):JSON.stringify(data)
+ if(!raw)return
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([raw],{type:'application/json'}))
+ a.download='petatto-'+(saved?'before-':'')+Date.now()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+}
+async function importData(file){
+ if(!file)return
+ try{
+ const arr=checked(await file.text())
+ if(!confirm('この記録を復元しますか？ '+arr.map(m=>m.nick+' '+m.log.length+'件').join('、')+(link?' 同期先にも反映されます。':'')))return
+ backupLocal();persistFamily(JSON.stringify(arr));replaceData(arr);show('復元しました')
+ }catch{alert('復元できません。ぺたっと！のバックアップと端末の空き容量を確認してね。')}
+}
+function replaceData(arr){
+ if($('box').open){$('box').close();show('記録を更新しました。入力中の項目はもう一度開いてね。')}
+ data=arr;kid=Math.min(kid,data.length-1);restoreMembers();render();syncStatus()
+}
+function errorText(e){
+ const c=e.code||''
+ if(c==='permission-denied')return 'Firestoreのアクセスルールとログイン先を確認してね。'
+ if(c==='auth/invalid-credential'||c==='auth/invalid-email')return 'メールアドレスとパスワードを確認してね。'
+ if(c==='auth/operation-not-allowed')return 'Firebaseでメール／パスワードを有効にしてね。'
+ if(c==='auth/too-many-requests')return '少し時間をおいてから試してね。'
+ if(e.message==='size')return '記録が同期の容量上限に近づきました。バックアップを保存してね。'
+ if(e.message==='format')return '同期データの形式が違います。端末の記録はそのままです。'
+ return '接続できません。通信とFirebaseの設定を確認してね。'+(c?'（'+c+'）':'')
+}
+const config={
+ apiKey:"AIzaSyD_olocn6rL_TelfmA1QlPL8vnOljL5QiE",authDomain:"petatto-3ec21.firebaseapp.com",
+ projectId:"petatto-3ec21",storageBucket:"petatto-3ec21.firebasestorage.app",
+ messagingSenderId:"434498293365",appId:"1:434498293365:web:ee284ce89a97d20b82723c"
+}
+let sdk,stopListening
+async function libraries(){
+ if(sdk)return sdk
+ const base='https://www.gstatic.com/firebasejs/13.5.1/firebase-'
+ const [app,A,F]=await Promise.all(['app','auth','firestore'].map(x=>import(base+x+'.js')))
+ const fb=app.initializeApp(config,'petatto')
+ const auth=A.getAuth(fb)
+ await auth.authStateReady()
+ sdk={A,F,auth,db:F.getFirestore(fb)}
+ return sdk
+}
+async function connect(email,pass){
+ if(loading||sending||!navigator.onLine){if(!navigator.onLine){problem='オンラインで再接続してね。';syncStatus()}return}
+ loading=true;problem='';syncStatus()
+ try{
+ const {A,F,auth,db}=await libraries()
+ const user=email?(await A.signInWithEmailAndPassword(auth,email,pass)).user:auth.currentUser
+ if(!user||link&&link.uid!==user.uid){problem='同じ家族アカウントでもう一度ログインしてね。';return}
+ const ref=F.doc(db,'petattoFamilies',user.uid)
+ const snap=await F.getDocFromServer(ref)
+ stopListening?.();session={ref,user};remote=null;ready=true
+ receive(snap)
+ loading=false
+ if(!link)familyPanel()
+ else watch()
+ }catch(e){problem=errorText(e);ready=false}
+ finally{loading=false;syncStatus();if($('loginError'))$('loginError').textContent=problem;if($('loginSubmit'))$('loginSubmit').disabled=false}
+}
+function watch(){
+ const active=session
+ stopListening?.()
+ stopListening=sdk.F.onSnapshot(active.ref,{includeMetadataChanges:true},snap=>{
+ if(session!==active||snap.metadata.hasPendingWrites||snap.metadata.fromCache)return
+ try{receive(snap)}catch(e){problem=errorText(e);syncStatus()}
+ },e=>{ready=false;problem=errorText(e);syncStatus()})
+}
+function receive(snap){
+ const doc=snap.exists()?snap.data():null
+ if(doc){checked(doc.payload);if(!Number.isSafeInteger(doc.rev)||doc.rev<1)throw Error('format')}
+ if(doc&&link&&doc.rev<link.rev){if(!sending){clash=true;remote=doc;syncStatus()}return}
+ remote=doc;ready=true;problem=''
+ if(!link||sending)return
+ if(!doc){clash=link.rev!==0;if(!clash&&link.dirty)flush()}
+ else if(link.payload===doc.payload){link={...link,rev:doc.rev,dirty:false};localStorage.setItem(linkKey,JSON.stringify(link));clash=false}
+ else if(link.dirty){clash=doc.rev!==link.rev;if(!clash)flush()}
+ else if(doc.rev>link.rev){applyCloud(doc)}
+ else clash=true
+ syncStatus()
+}
+function applyCloud(doc){
+ const arr=checked(doc.payload)
+ const next={uid:session.user.uid,rev:doc.rev,payload:doc.payload,dirty:false}
+ localStorage.setItem(linkKey,JSON.stringify(next));link=next;clash=false;problem='';replaceData(arr)
+}
+async function flush(){
+ if(!link?.dirty||!session||!ready||sending||clash||!navigator.onLine)return
+ const {ref,user}=session
+ if(user.uid!==link.uid||sdk.auth.currentUser?.uid!==user.uid){ready=false;problem='もう一度ログインしてね。';syncStatus();return}
+ sending=true;syncStatus()
+ const {rev,payload}=link
+ let ok=false
+ try{
+ if(new Blob([payload]).size>900000)throw Error('size')
+ const result=await sdk.F.runTransaction(sdk.db,async tx=>{
+ const snap=await tx.get(ref),old=snap.exists()?snap.data():null
+ if(old?.payload===payload)return {ok:true,doc:old}
+ if((old?.rev??0)!==rev)return {ok:false,doc:old}
+ const doc={payload,rev:rev+1,updated:sdk.F.serverTimestamp()}
+ tx.set(ref,doc);return {ok:true,doc}
+ })
+ if(!result.ok){remote=result.doc;clash=true;return}
+ link={...link,rev:result.doc.rev,dirty:link.payload!==payload}
+ localStorage.setItem(linkKey,JSON.stringify(link));problem='';ok=true
+ if(!remote||remote.rev<=link.rev)remote=result.doc
+ }catch(e){problem=errorText(e);ready=false}
+ finally{
+ sending=false;syncStatus()
+ if(ok){if(remote?.rev>link.rev)receive({exists:()=>true,data:()=>remote});else if(link.dirty)flush()}
+ }
+}
+function panel(html){
+ $('box').close()
+ $('box').innerHTML='<div class="family"><div class="row"><h2>家族で同期</h2><button type="button" onclick="closeFamily()">閉じる</button></div>'+html+'</div>'
+ $('box').showModal()
+}
+function closeFamily(){
+ $('box').close()
+ const p=$('familyPass');if(p)p.value=''
+}
+function familyPanel(){
+ const current='<p><b>この端末</b><br>'+summaryOf(data)+'</p>'
+ let html=current+(problem?'<p role="alert">'+clean(problem)+'</p>':'')
+ if(sending||loading){html+='<p>通信中です。完了後にもう一度開いてね。</p>'}
+ else if(session&&ready&&(!link||clash)){
+ const token=remote?.rev??0
+ html+='<p>'+clean(session.user.email)+'</p>'
+ if(remote){
+ html+='<div class="miniIntro"><b>クラウド</b><br>'+summaryOf(checked(remote.payload))+'</div><p>記録は合算されません。まず両方の端末でバックアップを保存してね。</p><button class="primary" onclick="startSync(false,'+token+')">クラウドの記録を使う</button>'
+ if(clash)html+='<button onclick="startSync(true,'+token+')">この端末の記録でクラウドを置き換える</button>'
+ }else{
+ html+='<p>共有記録がありません。今表示している全メンバーの名前・スタンプ・設定を家族用クラウドに保存します。</p><button class="primary" onclick="startSync(true,0)">この端末の記録で同期を始める</button>'
+ }
+ }else if(link&&session&&ready){
+ html+='<p>'+clean(session.user.email)+'</p><p>'+(link.dirty?'送信待ちの記録があります。':'同じログインの端末と共有しています。')+'</p><button onclick="retryFamily()">同期を確認する</button>'
+ }else{
+ html+='<p>Firebaseで登録した家族用のメールアドレスでログインしてね。</p><form id="loginForm"><label>メールアドレス<input type="email" autocomplete="username" id="familyEmail" required></label><label>パスワード<input type="password" autocomplete="current-password" id="familyPass" required></label><button class="primary" id="loginSubmit">ログイン</button><p id="loginError" role="alert"></p></form>'
+ if(link)html+='<button onclick="retryFamily()">再接続する</button>'
+ }
+ let hasCopy=false;try{hasCopy=!!localStorage.getItem(copyKey)}catch{}
+ html+='<hr><h3>記録のバックアップ</h3><button onclick="exportData()">今の記録を保存（JSON）</button>'+(hasCopy?'<button onclick="exportData(true)">切り替え前の記録を保存</button>':'')
+ if(!sending&&!loading&&!clash)html+='<label>ファイルから復元<input type="file" accept=".json,application/json" onchange="importData(this.files[0])"></label>'
+ if((session||link)&&!loading&&!sending&&!link?.dirty)html+='<hr><button onclick="leaveFamily()">ログアウト</button><small>同期前の端末内の記録に戻ります。クラウドの記録は残ります。</small>'
+ panel(html)
+ if($('loginForm'))$('loginForm').onsubmit=async e=>{
+ e.preventDefault()
+ const email=$('familyEmail').value.trim(),pass=$('familyPass').value
+ $('familyPass').value='';$('loginSubmit').disabled=true;$('loginError').textContent='確認中…'
+ await connect(email,pass)
+ if(link&&ready&&!problem){closeFamily();if(clash)familyPanel();else show('同期を再開したよ')}
+ }
+}
+async function retryFamily(){closeFamily();await connect();if(clash||problem)familyPanel()}
+function startSync(local,rev){
+ if(!session||!ready||sending)return
+ if((remote?.rev??0)!==rev){familyPanel();return}
+ try{
+ if(local&&remote&&!confirm('クラウドとほかの端末の記録をこの端末の内容に置き換えますか？'))return
+ if(!local&&!confirm('この端末の表示をクラウドの記録に切り替えますか？ 今の記録は自動で控えを残します。'))return
+ backupLocal()
+ if(!link)localStorage.setItem(localKey,JSON.stringify(data))
+ if(local){
+ const next={payload:JSON.stringify(data),rev,dirty:true,uid:session.user.uid}
+ localStorage.setItem(linkKey,JSON.stringify(next));link=next;clash=false;closeFamily();flush()
+ }else{closeFamily();applyCloud(remote)}
+ watch();syncStatus()
+ }catch(e){problem=errorText(e);syncStatus();familyPanel()}
+}
+async function leaveFamily(){
+ if(sending||link?.dirty||!confirm('この端末でログアウトしますか？'))return
+ try{
+ const {A,auth}=await libraries()
+ await A.signOut(auth);stopListening?.();session=remote=link=null;ready=clash=false;problem=''
+ localStorage.removeItem(linkKey);closeFamily();kid=0
+ replaceData(JSON.parse(localStorage.getItem(localKey))||[fresh(),fresh()])
+ }catch(e){problem=errorText(e);syncStatus()}
+}
+function bootFamily(){
+ readLink();syncStatus()
+ if(link&&navigator.onLine)connect()
+ window.addEventListener('online',()=>{if(link)connect()})
+ window.addEventListener('offline',()=>{ready=false;syncStatus()})
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&link&&navigator.onLine&&!loading&&!sending&&!clash&&!ready)connect()})
+}
+
 function fresh(){return {goal:30,prices:[1,1,2,3,10],log:[]}}
 let data=[fresh(),fresh()],kid=0,page=0,timer;
 try{data=JSON.parse(localStorage.getItem(key))||data}catch{}
@@ -73,7 +302,7 @@ function miniCard(d){
 function show(msg){clearTimeout(timer);$('note').textContent=msg;timer=setTimeout(()=>$('note').textContent='',2700)}
 function celebrate(icon){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;for(let i=0;i<16;i++){let p=document.createElement('em');p.textContent=icon==='🎟️'?['👏','🎊','✨','🎟️'][i%4]:icon;document.body.append(p);let a=i*Math.PI/8;p.animate([{transform:'scale(.3)'},{transform:'translate('+Math.cos(a)*145+'px,'+Math.sin(a)*160+'px) rotate(70deg)',opacity:0}],{duration:950}).onfinish=()=>p.remove()}}
 function save(d,msg,icon){if(!balance(d)){alert('交換済みのごほうびに必要な分が足りなくなるよ。先に履歴から交換を取り消してね。');return}
- data[kid]=d;try{localStorage.setItem(key,JSON.stringify(data))}catch{$('status').textContent='この画面を閉じると記録が消えます'}$('box').close();render();show(msg);if(icon){eventSound(d,icon);celebrate(icon)}}
+ data[kid]=d;try{persistFamily(JSON.stringify(data))}catch{problem='保存できませんでした。今すぐバックアップを保存してね。';syncStatus();alert(problem);$('box').close();render();return}$('box').close();render();show(msg);if(icon){eventSound(d,icon);celebrate(icon)}}
 function icon(id){return '<svg aria-hidden="true" viewBox="0 0 '+(id==='star'?'56 56':'100 96')+'"><use href="#'+id+'"/></svg>'}
 const paths=['M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z','M3 9h18v4H3zM5 13v8h14v-8M12 9v12M12 9C1 9 6 -3 12 9C18 -3 23 9 12 9','M4 20V10h3v10zM11 20V4h3v16zM18 20v-7h3v7z','M3 12a9 9 0 1 0 9-9 9 9 0 0 0-9 9M12 7v6l4 2'];
 function nav(id,arr,current,k){$(id).innerHTML=arr.map((s,i)=>'<button aria-pressed="'+(i===current)+'" class="'+(i===current?'on':'')+'" onclick="'+k+'='+i+';render();window.scrollTo(0,0)">'+(id==='kids'?icon('pet'+i)+s.split(' ')[1]:'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="'+paths[i]+'"/></svg>'+s)+'</button>').join('')}
@@ -386,6 +615,6 @@ function reset(){
  const m=data[kid],n=m.sample?25:0
  modal('データをリセット','<p>'+memberName(kid)+'の記録と設定を消して、スタンプ'+n+'個に戻す？</p>','リセット',()=>{let d=fresh();if(!m.sample)d.log=[];save({...d,nick:m.nick,avatar:m.avatar,color:m.color,sample:m.sample},n+'個に戻したよ')})
 }
-$('status').textContent='このブラウザ内だけに保存';render()
+bootFamily();restoreMembers();render()
 if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>show('オフラインの準備ができませんでした'))
 </script></body></html>
