@@ -1,0 +1,311 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./apple-touch-icon.png"><link rel="icon" href="./icon-192.png"><meta name="theme-color" content="#ffe5eb"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ぺたっと！"><title>ぺたっと！ ごほうびチケット</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fff9f4;color:#402e43;font:16px/1.55 "Hiragino Maru Gothic ProN",sans-serif;--ink:#aa385a;--soft:#ffe4ea;--pop:#eb5774}main{width:min(100%,510px);margin:auto;padding:20px 15px 60px}header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:8px}header{font-size:24px;color:var(--ink);font-weight:900}small{font-size:13px;color:#715e6b}button,input,select{font:inherit;color:inherit;border:0;border-radius:14px;padding:10px;background:white;min-height:44px;max-width:100%}button{font-weight:bold;cursor:pointer;color:var(--ink)}button:active{transform:scale(.96)}nav{margin:14px 0}nav button{flex:1;background:transparent;font-size:15px;padding:9px 3px}button.on,.primary{background:var(--ink);color:white}section,dialog{background:white;border-radius:24px;padding:18px;border:1px solid #f3e5df;box-shadow:0 5px 0 #502b4409}section{text-align:center}h2{font-size:19px;margin:10px 0}h3{font-size:16px;margin:0}.ticket{background:var(--soft);color:var(--ink);padding:12px 18px;border-radius:12px;mask:radial-gradient(circle 9px at 0 50%,transparent 95%,black),radial-gradient(circle 9px at 100% 50%,transparent 95%,black);mask-composite:intersect}.ticket b{font-size:25px;border-left:2px dashed #ffffff;padding-left:14px}.grid{display:grid;grid-template-columns:repeat(5, minmax(0,1fr));gap:6px;margin:14px auto;max-width:340px}.grid i{display:grid;place-items:center;aspect-ratio:1;background:#f6f2ef;border-radius:50%;font-style:normal;color:#b6a7a5;font-size:20px}.grid .yes{background:var(--soft);color:var(--pop);box-shadow:inset 0 0 0 2px var(--pop);transform:rotate(-10deg)}article{padding:12px;margin:8px 0;border-radius:18px;background:white;text-align:left}article button,dialog button,select,input{background:var(--soft)}button:disabled{opacity:.52;cursor:default}dialog{width:min(92%,405px)}dialog::backdrop{background:#30162b66}label{display:block;margin:10px 0}input{width:100%}footer{text-align:center;margin-top:22px}#note{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);background:#402e43;color:white;border-radius:18px;padding:12px 20px;width:max-content;max-width:94%;pointer-events:none;z-index:5}#note:empty{display:none}em{font-style:normal;font-size:26px;position:fixed;left:50%;top:45%;pointer-events:none;z-index:4}p{margin:8px 0}
+</style>
+<style>
+body{--ink:#b4385b;--pop:#ee6684;--soft:#ffe5eb;background:radial-gradient(#eddcd4 1px,transparent 1.3px) 0 0/18px 18px,#fff8ee;color:#533743;font-family:ui-rounded,"Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif}
+main{padding:14px 14px 120px}header{letter-spacing:.04em}header button,footer button{font-size:14px;background:#fff9}button{border-radius:30px}#kids{padding:5px;border-radius:32px;background:white;margin:10px 0 16px;box-shadow:0 3px 0 #5439300b}#kids button{display:flex;align-items:center;justify-content:center;gap:6px;padding:4px;font-size:16px}#kids svg{width:36px}#kids .on{background:var(--soft);color:var(--ink)}
+section{border:2px solid white;background:linear-gradient(var(--soft),#fff 75%);box-shadow:0 5px 0 #67403010,0 9px 22px #8a57430c;border-radius:28px;padding:13px}
+.ticket{background:#fff0b6;color:#774321;box-shadow:inset 0 0 0 2px #ffcc65;padding:6px 18px;border-radius:13px;width:100%;font-size:clamp(14px,4vw,17px)}.ticket b{border-color:#edc05c;font-size:21px;white-space:nowrap}.hero{display:flex;align-items:center;justify-content:center;text-align:left;gap:9px;margin:9px 0}.hero svg{width:24%;max-width:91px;transform:rotate(-7deg)}.hero h2{font-size:clamp(14px,4.2vw,18px);margin:0}.hero b{color:var(--ink);font-size:1.55em}.hero small{font-weight:bold}
+.grid{background:white;padding:10px;max-width:380px;border-radius:20px;gap:5px;margin:0 auto;box-shadow:0 2px 5px #4422220b}.grid i,.grid i.yes{background:none;box-shadow:none;border:0;transform:none}.grid i:not(.yes){border:2px dashed #e6dcd9;color:#e1d4d0;margin:2px}.grid i svg{width:100%;height:auto;display:block;transform:rotate(-9deg)}.grid i:nth-child(even) svg{transform:rotate(8deg)}.grid i:nth-child(5n) svg{color:#eda427}
+#tabs{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,510px);background:white;padding:8px 8px calc(8px + env(safe-area-inset-bottom));margin:0;border-radius:24px 24px 0 0;box-shadow:0 -4px 24px #66333312;z-index:2;gap:2px}#tabs button{color:#816c75;font-size:14px;border-radius:17px}#tabs button.on{background:var(--soft);color:var(--ink)}#tabs svg{display:block;margin:auto auto 4px;width:24px}
+#note{bottom:110px}.heading{margin:20px 4px 10px}.heading h2{margin:0}.heading button,.change{font-size:14px;padding:6px 11px}article{padding:10px 12px;box-shadow:0 3px 0 #6740300b;border-radius:20px;overflow-wrap:anywhere}article button{white-space:nowrap;padding:10px 14px}article button:not(:disabled){background:var(--ink);color:white}article h3{font-size:17px}.item{display:flex;gap:10px;align-items:center}.badge{display:grid;place-items:center;width:43px;height:43px;background:#fff3ce;border-radius:15px;font-size:23px;flex-shrink:0}article:nth-child(even) .badge{background:var(--soft)}dialog{max-height:88dvh;padding:20px}input{border:1px solid #0001;border-radius:12px;background:#fffbf7}.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}.fields label{margin:4px 0}#calc{background:var(--soft);border-radius:14px;padding:10px;font-weight:bold;text-align:center}button:focus-visible{outline:3px solid #ec9f25}footer button{display:block;margin:10px auto;color:#876e76}#list small{font-size:14px}
+@media(max-width:355px){.badge{width:32px;height:34px;font-size:18px}.item{gap:5px}article{padding:8px}.ticket{padding:7px 12px}.hero svg{width:20%}.hero{gap:4px}}
+.grid{max-width:336px;gap:3px 7px;container-type:inline-size}
+.grid i{position:relative;min-width:0}
+.grid i span{position:absolute;inset:0;display:grid;place-items:center;font:800 clamp(13px,5.8cqw,19px)/1 ui-rounded,"Arial Rounded MT Bold",sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.grid i.yes span{color:#fff;margin-top:3%;text-shadow:0 1px 2px #56233150}
+.grid i.yes{color:var(--ink)}
+.grid i.yes:nth-child(5n){color:#ffc14e}
+.grid i.yes:nth-child(5n) span{color:#6e380e;text-shadow:none}
+.grid i.empty:not(.yes){color:#a39392;margin:9%;background:#fffcf8}
+.grid i.empty span{font-weight:600;font-size:clamp(12px,5cqw,16px)}
+.calendar{padding:12px 9px 5px;background:white}
+.calendar>.row{padding:0 6px}.calendar>.row button{background:var(--soft);font:700 26px/1 sans-serif;padding:0;width:44px}
+.calendar h3{font-size:19px}.totals{display:flex;justify-content:space-around;align-items:center;background:var(--soft);border-radius:18px;margin:12px 2px;padding:12px 0;font-weight:bold;font-size:14px;color:var(--ink)}
+.totals>div{flex:1;overflow-wrap:anywhere}.totals>div+div{border-left:2px dashed white}.totals b{font:800 clamp(18px,5vw,25px)/1.5 ui-rounded,sans-serif}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px 2px;margin:12px 0}
+.days small{font-size:14px;font-weight:bold}.days small:first-child{color:#ba405c}.days small:nth-child(7){color:#4361ac}
+.days button{border-radius:11px;color:#674e58;font-size:14px;min-width:0;background:#faf7f3;padding:5px 0;line-height:1.3}
+.days strong{display:block;min-height:19px;letter-spacing:-.04em;overflow-wrap:anywhere}
+.days .today{box-shadow:inset 0 0 0 2px var(--pop)}.days .scored{background:var(--soft);color:var(--ink)}
+.days [aria-pressed=true]{background:var(--ink);color:white;box-shadow:none}
+.detail{margin:10px 2px 0;padding:12px;border-radius:16px;background:#fff7df;font-size:14px}.detail .row:first-child{color:var(--ink);padding-bottom:5px}.detail .row+.row{border-top:1px dashed #ebdcb2;padding:5px 0}
+.members{margin-top:10px;padding-left:5px}.members button{font-size:14px;color:var(--ink);background:var(--soft);padding:6px 13px}
+#kids{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-radius:22px;gap:4px;margin-top:5px}
+#kids button{overflow-wrap:anywhere;min-width:0;font-size:15px;line-height:1.3;border-radius:18px}
+#kids svg{flex:none}.animal{font-size:28px;line-height:1.2}.hero .animal{font-size:56px}
+fieldset{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding:0;margin:14px 0;border:0;gap:3px}
+fieldset label{position:relative;cursor:pointer;margin:0}fieldset span{display:grid;place-items:center;font-size:clamp(20px,6.6vw,28px);height:44px;border-radius:13px}fieldset input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}fieldset input:checked+span{background:var(--soft);box-shadow:inset 0 0 0 2px var(--ink)}fieldset input:focus-visible+span{outline:3px solid #fa3}
+#warning{display:block;color:var(--ink);margin-bottom:16px}.remove{margin-bottom:16px;background:none;text-decoration:underline;font-size:14px}h2{overflow-wrap:anywhere}
+.rule{display:flex;align-items:center;justify-content:space-between;gap:5px;flex-wrap:wrap;padding:9px 0;border-bottom:1px solid #f3e5df}.rule button{padding:8px 10px;font-size:14px}.rule .discard{background:#fff5f4;color:#a52b3b;border:1px solid #f0ced2}details{padding:10px 0}summary{cursor:pointer;color:var(--ink);font-weight:bold;padding:10px 0}.rule:last-of-type{margin-bottom:10px}
+.gift>div:first-child,.item,.item>div{min-width:0;overflow-wrap:anywhere}.gift>div:last-child{flex-shrink:0}.heading{flex-wrap:wrap}dialog p{overflow-wrap:anywhere}.pets{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.pets legend{margin-bottom:8px}.pets label span{height:auto;aspect-ratio:1;background:#fff5eb;border-radius:20px}.pets label:nth-of-type(3n+2) span{background:#f2edff}.pets label:nth-of-type(3n) span{background:#eaf8f3}.pets svg{display:block;width:88%;margin:auto}.pets input{height:100%;z-index:1}.pets input:checked+span{background:var(--soft);box-shadow:inset 0 0 0 3px var(--ink)}.pets input:checked+span:after{content:"✓";position:absolute;right:0;bottom:0;border-radius:50%;width:19px;height:19px;line-height:19px;font-size:13px;background:var(--ink);color:white;text-align:center}.miniPet svg{width:2em;vertical-align:middle}#kids svg{width:42px}.hero svg{width:27%;max-width:98px}
+.sounds{background:var(--soft);border-radius:18px;padding:6px 14px;margin:12px 0}.sounds label{font-weight:bold;color:var(--ink)}#soundOn{appearance:none;-webkit-appearance:none;cursor:pointer;position:relative;width:54px;height:31px;min-height:0;border:0;border-radius:40px;background:#837d83;padding:0;margin:0}#soundOn:checked{background:var(--ink)}#soundOn:before{content:"";position:absolute;top:4px;left:4px;width:23px;height:23px;border-radius:50%;background:white}#soundOn:checked:before{left:27px}#volume{display:block;padding:0;accent-color:var(--ink);margin:0}#samples button{flex:1;background:white;font-size:14px;padding:5px 1px}#samples .row{gap:4px;margin:6px 0}#audioMsg{color:var(--ink)}#note{white-space:pre-line;text-align:center;font-weight:bold}</style>
+</head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="face" viewBox="0 0 100 96"><g fill="#603c37"><ellipse cx="35" cy="62" rx="3" ry="4"/><ellipse cx="65" cy="62" rx="3" ry="4"/><path d="M46 66Q50 63 54 66L50 70Z"/></g><path d="M42 70Q45 76 50 70Q55 76 58 70" stroke="#603c37" fill="none" stroke-width="2.7" stroke-linecap="round"/><g fill="#ffb3b5"><ellipse cx="24" cy="70" rx="7" ry="4"/><ellipse cx="76" cy="70" rx="7" ry="4"/></g></symbol>
+<symbol id="pet0" viewBox="0 0 100 96"><path fill="ivory" stroke="#70453f" stroke-width="3" d="M25 40C1 -2 36 -14 42 33L56 32C64 -15 99 1 75 40C107 64 88 92 50 92C10 92 -6 64 25 40Z"/><path d="M27 16L33 31M74 17L66 31" stroke="#ffafba" stroke-linecap="round" stroke-width="8"/><use href="#face" width="100" height="96"/><path fill="#f36c8d" d="M71 32Q51 14 56 43L71 39Q91 55 86 25Z"/><circle cx="71" cy="36" r="5" fill="#ffca5a"/></symbol>
+<symbol id="pet1" viewBox="0 0 100 96"><path fill="#fff9ec" stroke="#62404b" stroke-width="3" d="M12 49L13 16Q16 8 37 31Q50 28 63 31Q86 8 87 16L88 49C116 106 -16 106 12 49Z"/><path fill="#d1bcf4" d="M19 39L19 22L31 34M81 39L81 22L69 34M39 32Q43 55 47 32M53 32Q57 55 61 32"/><use href="#face" width="100" height="96"/><path d="M17 64L3 61M17 71L4 75M83 64L97 61M83 71L96 75" stroke="#62404b" stroke-width="2.5"/></symbol>
+<symbol id="pet2" viewBox="0 0 100 96"><path d="M10 61C10 37 24 23 50 23S90 37 90 61C93 83 74 92 50 92S7 83 10 61Z" fill="#fff5d9" stroke="#633f40" stroke-width="3" stroke-linejoin="round"/><path d="M26 31C13 20 0 45 3 65Q8 83 21 61L29 38M74 31C87 20 100 45 97 65Q92 83 79 61L71 38" fill="#edaf71" stroke="#633f40" stroke-width="3" stroke-linejoin="round"/><path d="M36 26Q28 8 46 18Q55 2 58 19Q77 13 65 29" fill="#fff5d9" stroke="#633f40" stroke-width="2.5" stroke-linejoin="round"/><ellipse cx="50" cy="72" rx="15" ry="11" fill="#fffdf6" stroke="#633f40" stroke-width="0"/><ellipse cx="34" cy="60" rx="4.4" ry="5.5" fill="#563338" stroke="#633f40" stroke-width="0"/><ellipse cx="66" cy="60" rx="4.4" ry="5.5" fill="#563338" stroke="#633f40" stroke-width="0"/><ellipse cx="33" cy="58" rx="1.6" ry="1.6" fill="white" stroke="#633f40" stroke-width="0"/><ellipse cx="64.8" cy="58" rx="1.6" ry="1.6" fill="white" stroke="#633f40" stroke-width="0"/><ellipse cx="23" cy="71" rx="6.6" ry="4" fill="#ffa8a6" stroke="#633f40" stroke-width="0"/><ellipse cx="77" cy="71" rx="6.6" ry="4" fill="#ffa8a6" stroke="#633f40" stroke-width="0"/><path d="M42 70Q45 77 50 70Q55 77 58 70" fill="none" stroke="#633f40" stroke-width="2.3" stroke-linejoin="round"/><path d="M45 66Q50 63 55 66Q50 74 45 66" fill="#593538" stroke="#633f40" stroke-width="0" stroke-linejoin="round"/><g transform="translate(75 34)"><circle transform="rotate(0)" cy="-7" r="5.5" fill="#ff85a4"/><circle transform="rotate(72)" cy="-7" r="5.5" fill="#ff85a4"/><circle transform="rotate(144)" cy="-7" r="5.5" fill="#ff85a4"/><circle transform="rotate(216)" cy="-7" r="5.5" fill="#ff85a4"/><circle transform="rotate(288)" cy="-7" r="5.5" fill="#ff85a4"/><ellipse cx="0" cy="0" rx="5" ry="5" fill="#ffe589" stroke="#633f40" stroke-width="0"/></g></symbol><symbol id="pet3" viewBox="0 0 100 96"><ellipse cx="22" cy="30" rx="16" ry="16" fill="#edaf71" stroke="#633f40" stroke-width="3"/><ellipse cx="78" cy="30" rx="16" ry="16" fill="#edaf71" stroke="#633f40" stroke-width="3"/><ellipse cx="22" cy="30" rx="9" ry="9" fill="#ffb5ab" stroke="#633f40" stroke-width="0"/><ellipse cx="78" cy="30" rx="9" ry="9" fill="#ffb5ab" stroke="#633f40" stroke-width="0"/><path d="M10 61C10 37 24 23 50 23S90 37 90 61C93 83 74 92 50 92S7 83 10 61Z" fill="#edaf71" stroke="#633f40" stroke-width="3" stroke-linejoin="round"/><ellipse cx="50" cy="71" rx="15" ry="12" fill="#fff5d9" stroke="#633f40" stroke-width="0"/><ellipse cx="34" cy="60" rx="4.4" ry="5.5" fill="#563338" stroke="#633f40" stroke-width="0"/><ellipse cx="66" cy="60" rx="4.4" ry="5.5" fill="#563338" stroke="#633f40" stroke-width="0"/><ellipse cx="33" cy="58" rx="1.6" ry="1.6" fill="white" stroke="#633f40" stroke-width="0"/><ellipse cx="64.8" cy="58" rx="1.6" ry="1.6" fill="white" stroke="#633f40" stroke-width="0"/><ellipse cx="23" cy="71" rx="6.6" ry="4" fill="#ffa8a6" stroke="#633f40" stroke-width="0"/><ellipse cx="77" cy="71" rx="6.6" ry="4" fill="#ffa8a6" stroke="#633f40" stroke-width="0"/><path d="M42 70Q45 77 50 70Q55 77 58 70" fill="none" stroke="#633f40" stroke-width="2.3" stroke-linejoin="round"/><path d="M45 66Q50 63 55 66Q50 74 45 66" fill="#593538" stroke="#633f40" stroke-width="0" stroke-linejoin="round"/><path d="M38 27L31 11L44 17L50 5L57 17L69 11L63 27Z" fill="#ffdb60" stroke="#633f40" stroke-width="2" stroke-linejoin="round"/></symbol><symbol id="pet4" viewBox="0 0 100 96"><ellipse cx="22" cy="28" rx="16" ry="16" fill="#594350" stroke="#633f40" stroke-width="0"/><ellipse cx="78" cy="28" rx="16" ry="16" fill="#594350" stroke="#633f40" stroke-width="0"/><path d="M10 61C10 37 24 23 50 23S90 37 90 61C93 83 74 92 50 92S7 83 10 61Z" fill="#fffdf6" stroke="#633f40" stroke-width="3" stroke-linejoin="round"/><ellipse cx="33" cy="58" rx="11" ry="13" fill="#634d58" stroke="#633f40" stroke-width="0"/><ellipse cx="67" cy="58" rx="11" ry="13" fill="#634d58" stroke="#633f40" stroke-width="0"/><ellipse cx="34" cy="60" rx="4.4" ry="5.5" fill="#563338" stroke="#633f40" stroke-width="0"/><ellipse cx="66" cy="60" rx="4.4" ry="5.5" fill="#563338" stroke="#633f40" stroke-width="0"/><ellipse cx="33" cy="58" rx="1.6" ry="1.6" fill="white" stroke="#633f40" stroke-width="0"/><ellipse cx="64.8" cy="58" rx="1.6" ry="1.6" fill="white" stroke="#633f40" stroke-width="0"/><ellipse cx="23" cy="71" rx="6.6" ry="4" fill="#ffa8a6" stroke="#633f40" stroke-width="0"/><ellipse cx="77" cy="71" rx="6.6" ry="4" fill="#ffa8a6" stroke="#633f40" stroke-width="0"/><path d="M42 70Q45 77 50 70Q55 77 58 70" fill="none" stroke="#633f40" stroke-width="2.3" stroke-linejoin="round"/><path d="M45 66Q50 63 55 66Q50 74 45 66" fill="#593538" stroke="#633f40" stroke-width="0" stroke-linejoin="round"/><ellipse cx="34" cy="59" rx="2" ry="2" fill="#fffdf6" stroke="#633f40" stroke-width="0"/><ellipse cx="66" cy="59" rx="2" ry="2" fill="#fffdf6" stroke="#633f40" stroke-width="0"/><path d="M50 26Q29 27 30 11Q45 9 50 23Q52 4 70 7Q69 24 50 26Z" fill="#9ed781" stroke="#633f40" stroke-width="2" stroke-linejoin="round"/></symbol><symbol id="pet5" viewBox="0 0 100 96"><path d="M10 61C10 37 24 23 50 23S90 37 90 61C93 83 74 92 50 92S7 83 10 61Z" fill="#ffe174" stroke="#633f40" stroke-width="3" stroke-linejoin="round"/><path d="M36 26Q28 8 46 18Q55 2 58 19Q77 13 65 29" fill="#ffe174" stroke="#633f40" stroke-width="2.5" stroke-linejoin="round"/><ellipse cx="34" cy="60" rx="4.4" ry="5.5" fill="#563338" stroke="#633f40" stroke-width="0"/><ellipse cx="66" cy="60" rx="4.4" ry="5.5" fill="#563338" stroke="#633f40" stroke-width="0"/><ellipse cx="33" cy="58" rx="1.6" ry="1.6" fill="white" stroke="#633f40" stroke-width="0"/><ellipse cx="64.8" cy="58" rx="1.6" ry="1.6" fill="white" stroke="#633f40" stroke-width="0"/><ellipse cx="23" cy="71" rx="6.6" ry="4" fill="#ffa8a6" stroke="#633f40" stroke-width="0"/><ellipse cx="77" cy="71" rx="6.6" ry="4" fill="#ffa8a6" stroke="#633f40" stroke-width="0"/><ellipse cx="50" cy="69" rx="10" ry="6" fill="#ffad56" stroke="#633f40" stroke-width="2"/><path d="M40 69Q50 67 60 69" fill="none" stroke="#633f40" stroke-width="1.6" stroke-linejoin="round"/></symbol><symbol id="pet6" viewBox="0 0 100 96"><path d="M12 49L10 9Q21 7 37 28Q50 23 63 28Q79 7 90 9L88 49Q107 78 50 93Q-7 78 12 49Z" fill="#ff9f57" stroke="#633f40" stroke-width="3" stroke-linejoin="round"/><path d="M17 37L16 17L30 32M83 37L84 17L70 32" fill="#ffe0c1" stroke="#633f40" stroke-width="0" stroke-linejoin="round"/><path d="M10 60Q32 46 50 65Q68 46 90 60Q98 79 50 91Q2 79 10 60" fill="#fffdf6" stroke="#633f40" stroke-width="0" stroke-linejoin="round"/><ellipse cx="34" cy="60" rx="4.4" ry="5.5" fill="#563338" stroke="#633f40" stroke-width="0"/><ellipse cx="66" cy="60" rx="4.4" ry="5.5" fill="#563338" stroke="#633f40" stroke-width="0"/><ellipse cx="33" cy="58" rx="1.6" ry="1.6" fill="white" stroke="#633f40" stroke-width="0"/><ellipse cx="64.8" cy="58" rx="1.6" ry="1.6" fill="white" stroke="#633f40" stroke-width="0"/><ellipse cx="23" cy="71" rx="6.6" ry="4" fill="#ffa8a6" stroke="#633f40" stroke-width="0"/><ellipse cx="77" cy="71" rx="6.6" ry="4" fill="#ffa8a6" stroke="#633f40" stroke-width="0"/><path d="M42 70Q45 77 50 70Q55 77 58 70" fill="none" stroke="#633f40" stroke-width="2.3" stroke-linejoin="round"/><path d="M45 66Q50 63 55 66Q50 74 45 66" fill="#593538" stroke="#633f40" stroke-width="0" stroke-linejoin="round"/></symbol><symbol id="pet7" viewBox="0 0 100 96"><ellipse cx="20" cy="38" rx="18" ry="20" fill="#b1bfdb" stroke="#633f40" stroke-width="3"/><ellipse cx="80" cy="38" rx="18" ry="20" fill="#b1bfdb" stroke="#633f40" stroke-width="3"/><ellipse cx="20" cy="39" rx="12" ry="13" fill="#ffc7c5" stroke="#633f40" stroke-width="0"/><ellipse cx="80" cy="39" rx="12" ry="13" fill="#ffc7c5" stroke="#633f40" stroke-width="0"/><path d="M10 61C10 37 24 23 50 23S90 37 90 61C93 83 74 92 50 92S7 83 10 61Z" fill="#c4d2ea" stroke="#633f40" stroke-width="3" stroke-linejoin="round"/><ellipse cx="34" cy="60" rx="4.4" ry="5.5" fill="#563338" stroke="#633f40" stroke-width="0"/><ellipse cx="66" cy="60" rx="4.4" ry="5.5" fill="#563338" stroke="#633f40" stroke-width="0"/><ellipse cx="33" cy="58" rx="1.6" ry="1.6" fill="white" stroke="#633f40" stroke-width="0"/><ellipse cx="64.8" cy="58" rx="1.6" ry="1.6" fill="white" stroke="#633f40" stroke-width="0"/><ellipse cx="23" cy="71" rx="6.6" ry="4" fill="#ffa8a6" stroke="#633f40" stroke-width="0"/><ellipse cx="77" cy="71" rx="6.6" ry="4" fill="#ffa8a6" stroke="#633f40" stroke-width="0"/><path d="M42 70Q45 77 50 70Q55 77 58 70" fill="none" stroke="#633f40" stroke-width="2.3" stroke-linejoin="round"/><path d="M45 66Q50 63 55 66Q50 74 45 66" fill="#593538" stroke="#633f40" stroke-width="0" stroke-linejoin="round"/><ellipse cx="50" cy="64" rx="6" ry="8" fill="#61424b" stroke="#633f40" stroke-width="0"/><g transform="translate(73 28)"><circle transform="rotate(0)" cy="-7" r="5.5" fill="#ff85a4"/><circle transform="rotate(72)" cy="-7" r="5.5" fill="#ff85a4"/><circle transform="rotate(144)" cy="-7" r="5.5" fill="#ff85a4"/><circle transform="rotate(216)" cy="-7" r="5.5" fill="#ff85a4"/><circle transform="rotate(288)" cy="-7" r="5.5" fill="#ff85a4"/><ellipse cx="0" cy="0" rx="5" ry="5" fill="#ffe589" stroke="#633f40" stroke-width="0"/></g></symbol><symbol id="pet8" viewBox="0 0 100 96"><path d="M10 61C10 37 24 23 50 23S90 37 90 61C93 83 74 92 50 92S7 83 10 61Z" fill="#a8df9c" stroke="#633f40" stroke-width="3" stroke-linejoin="round"/><ellipse cx="27" cy="33" rx="17" ry="18" fill="#a8df9c" stroke="#633f40" stroke-width="3"/><ellipse cx="73" cy="33" rx="17" ry="18" fill="#a8df9c" stroke="#633f40" stroke-width="3"/><ellipse cx="27" cy="35" rx="12" ry="13" fill="#fffdf6" stroke="#633f40" stroke-width="0"/><ellipse cx="73" cy="35" rx="12" ry="13" fill="#fffdf6" stroke="#633f40" stroke-width="0"/><ellipse cx="27" cy="35" rx="5" ry="6" fill="#57373b" stroke="#633f40" stroke-width="0"/><ellipse cx="73" cy="35" rx="5" ry="6" fill="#57373b" stroke="#633f40" stroke-width="0"/><ellipse cx="29" cy="33" rx="1.8" ry="1.8" fill="#fffdf6" stroke="#633f40" stroke-width="0"/><ellipse cx="71" cy="33" rx="1.8" ry="1.8" fill="#fffdf6" stroke="#633f40" stroke-width="0"/><ellipse cx="50" cy="75" rx="30" ry="14" fill="#e4f6bb" stroke="#633f40" stroke-width="0"/><ellipse cx="22" cy="60" rx="7" ry="4" fill="#ffa69d" stroke="#633f40" stroke-width="0"/><ellipse cx="78" cy="60" rx="7" ry="4" fill="#ffa69d" stroke="#633f40" stroke-width="0"/><path d="M33 61Q50 77 67 61" fill="none" stroke="#633f40" stroke-width="3" stroke-linejoin="round"/><ellipse cx="46" cy="54" rx="1.5" ry="1.6" fill="#634044" stroke="#633f40" stroke-width="0"/><ellipse cx="54" cy="54" rx="1.5" ry="1.6" fill="#634044" stroke="#633f40" stroke-width="0"/></symbol><symbol id="pet9" viewBox="0 0 100 96"><path d="M32 14Q49 -4 66 14Q92 10 89 34Q108 49 91 64Q95 86 72 85Q50 103 28 85Q5 86 9 64Q-8 49 11 34Q8 10 32 14Z" fill="#db7f47" stroke="#633f40" stroke-width="3" stroke-linejoin="round"/><ellipse cx="24" cy="36" rx="10" ry="10" fill="#ffc360" stroke="#633f40" stroke-width="2"/><ellipse cx="76" cy="36" rx="10" ry="10" fill="#ffc360" stroke="#633f40" stroke-width="2"/><ellipse cx="50" cy="57" rx="34" ry="31" fill="#ffda7c" stroke="#633f40" stroke-width="2.5"/><ellipse cx="50" cy="70" rx="16" ry="11" fill="#fff5d9" stroke="#633f40" stroke-width="0"/><ellipse cx="34" cy="60" rx="4.4" ry="5.5" fill="#563338" stroke="#633f40" stroke-width="0"/><ellipse cx="66" cy="60" rx="4.4" ry="5.5" fill="#563338" stroke="#633f40" stroke-width="0"/><ellipse cx="33" cy="58" rx="1.6" ry="1.6" fill="white" stroke="#633f40" stroke-width="0"/><ellipse cx="64.8" cy="58" rx="1.6" ry="1.6" fill="white" stroke="#633f40" stroke-width="0"/><ellipse cx="23" cy="71" rx="6.6" ry="4" fill="#ffa8a6" stroke="#633f40" stroke-width="0"/><ellipse cx="77" cy="71" rx="6.6" ry="4" fill="#ffa8a6" stroke="#633f40" stroke-width="0"/><path d="M42 70Q45 77 50 70Q55 77 58 70" fill="none" stroke="#633f40" stroke-width="2.3" stroke-linejoin="round"/><path d="M45 66Q50 63 55 66Q50 74 45 66" fill="#593538" stroke="#633f40" stroke-width="0" stroke-linejoin="round"/></symbol><symbol id="pet10" viewBox="0 0 100 96"><ellipse cx="22" cy="30" rx="16" ry="16" fill="#ffc18b" stroke="#633f40" stroke-width="3"/><ellipse cx="78" cy="30" rx="16" ry="16" fill="#ffc18b" stroke="#633f40" stroke-width="3"/><ellipse cx="22" cy="30" rx="9" ry="9" fill="#ffb5ab" stroke="#633f40" stroke-width="0"/><ellipse cx="78" cy="30" rx="9" ry="9" fill="#ffb5ab" stroke="#633f40" stroke-width="0"/><path d="M10 61C10 37 24 23 50 23S90 37 90 61C93 83 74 92 50 92S7 83 10 61Z" fill="#fffdf6" stroke="#633f40" stroke-width="3" stroke-linejoin="round"/><path d="M12 61Q12 24 46 25Q43 50 12 61M88 61Q88 24 54 25Q57 50 88 61" fill="#ffc18b" stroke="#633f40" stroke-width="0" stroke-linejoin="round"/><ellipse cx="34" cy="60" rx="4.4" ry="5.5" fill="#563338" stroke="#633f40" stroke-width="0"/><ellipse cx="66" cy="60" rx="4.4" ry="5.5" fill="#563338" stroke="#633f40" stroke-width="0"/><ellipse cx="33" cy="58" rx="1.6" ry="1.6" fill="white" stroke="#633f40" stroke-width="0"/><ellipse cx="64.8" cy="58" rx="1.6" ry="1.6" fill="white" stroke="#633f40" stroke-width="0"/><ellipse cx="23" cy="71" rx="6.6" ry="4" fill="#ffa8a6" stroke="#633f40" stroke-width="0"/><ellipse cx="77" cy="71" rx="6.6" ry="4" fill="#ffa8a6" stroke="#633f40" stroke-width="0"/><path d="M42 70Q45 77 50 70Q55 77 58 70" fill="none" stroke="#633f40" stroke-width="2.3" stroke-linejoin="round"/><path d="M45 66Q50 63 55 66Q50 74 45 66" fill="#593538" stroke="#633f40" stroke-width="0" stroke-linejoin="round"/><ellipse cx="46" cy="77" rx="3" ry="4" fill="#fffdf6" stroke="#633f40" stroke-width="1.5"/><ellipse cx="54" cy="77" rx="3" ry="4" fill="#fffdf6" stroke="#633f40" stroke-width="1.5"/><path d="M50 26Q29 27 30 11Q45 9 50 23Q52 4 70 7Q69 24 50 26Z" fill="#9ed781" stroke="#633f40" stroke-width="2" stroke-linejoin="round"/></symbol><symbol id="pet11" viewBox="0 0 100 96"><path d="M13 47L12 14Q25 14 33 32Q50 25 67 32Q75 14 88 14L87 47C106 107 -6 107 13 47Z" fill="#fffdf6" stroke="#633f40" stroke-width="3" stroke-linejoin="round"/><path d="M40 35L50 3L60 35Z" fill="#ffda66" stroke="#633f40" stroke-width="2.5" stroke-linejoin="round"/><path d="M46 17L55 21M43 25L58 31" fill="none" stroke="#633f40" stroke-width="1.6" stroke-linejoin="round"/><path d="M22 45Q26 22 51 33Q73 25 81 42Q72 57 55 42Q40 59 22 45Z" fill="#c5a9f6" stroke="#633f40" stroke-width="2" stroke-linejoin="round"/><ellipse cx="34" cy="60" rx="4.4" ry="5.5" fill="#563338" stroke="#633f40" stroke-width="0"/><ellipse cx="66" cy="60" rx="4.4" ry="5.5" fill="#563338" stroke="#633f40" stroke-width="0"/><ellipse cx="33" cy="58" rx="1.6" ry="1.6" fill="white" stroke="#633f40" stroke-width="0"/><ellipse cx="64.8" cy="58" rx="1.6" ry="1.6" fill="white" stroke="#633f40" stroke-width="0"/><ellipse cx="23" cy="71" rx="6.6" ry="4" fill="#ffa8a6" stroke="#633f40" stroke-width="0"/><ellipse cx="77" cy="71" rx="6.6" ry="4" fill="#ffa8a6" stroke="#633f40" stroke-width="0"/><path d="M42 70Q45 77 50 70Q55 77 58 70" fill="none" stroke="#633f40" stroke-width="2.3" stroke-linejoin="round"/><path d="M45 66Q50 63 55 66Q50 74 45 66" fill="#593538" stroke="#633f40" stroke-width="0" stroke-linejoin="round"/><g transform="translate(74 36)"><circle transform="rotate(0)" cy="-7" r="5.5" fill="#ff85a4"/><circle transform="rotate(72)" cy="-7" r="5.5" fill="#ff85a4"/><circle transform="rotate(144)" cy="-7" r="5.5" fill="#ff85a4"/><circle transform="rotate(216)" cy="-7" r="5.5" fill="#ff85a4"/><circle transform="rotate(288)" cy="-7" r="5.5" fill="#ff85a4"/><ellipse cx="0" cy="0" rx="5" ry="5" fill="#ffe589" stroke="#633f40" stroke-width="0"/></g></symbol><symbol id="star" viewBox="0 0 56 56"><path d="M28 4 L36 18 L52 21 L40 33 L43 50 L28 42 L13 50 L16 33 L4 21 L20 18 Z" stroke-linejoin="round" stroke="currentColor" stroke-width="5" fill="currentColor"/><path d="M28 9 L35 21 L47 23 L37 32 L39 45 L28 39 L17 45 L19 32 L9 23 L21 21 Z" fill="none" stroke="white" stroke-width="1.1" stroke-dasharray="2.6 1.7" opacity=".88"/></symbol></svg>
+<main><header>✿ ぺたっと！<button onclick="settings()">⚙ 設定</button></header><div class="row members"><small id="count"></small><button id="addMember" onclick="profile()">＋ メンバーを追加</button></div><nav id="kids"></nav><section id="card"></section><nav id="tabs"></nav><div id="list"></div><footer><small id="status"></small><br><button onclick="reset()">このメンバーのデータをリセット</button></footer></main>
+<dialog id="box"></dialog><div id="note" role="status"></div>
+<script>
+const $=id=>document.getElementById(id), key='petatto-v1:'+new URL('.',location.href).pathname,names=['🐰 メンバー1','🐱 メンバー2'],acts=[['📝 プリント',1,'枚'],['📚 勉強',30,'分'],['🎹 ピアノ',15,'分'],['🧹 お手伝い',10,'分'],['🏋️ スクワット',20,'回']],gifts=['🎮 ゲーム10分','📺 アニメ1話','💖 シール1枚','🍨 アイス','🛍️ 好きな文房具'],tabs=['スタンプ','交換所','きろく','履歴'];
+function fresh(){return {goal:30,prices:[1,1,2,3,10],log:[]}}
+let data=[fresh(),fresh()],kid=0,page=0,timer;
+try{data=JSON.parse(localStorage.getItem(key))||data}catch{}
+function balance(d){
+ let stars=0,tickets=0;
+ for(let e of d.log){if(e.cost)tickets-=e.cost;else{stars+=e.n;tickets+=Math.floor(stars/d.goal);stars%=d.goal}if(tickets<0)return null}
+ return {stars,tickets}
+}
+function show(msg){clearTimeout(timer);$('note').textContent=msg;timer=setTimeout(()=>$('note').textContent='',2700)}
+function celebrate(icon){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;for(let i=0;i<16;i++){let p=document.createElement('em');p.textContent=icon==='🎟️'?['👏','🎊','✨','🎟️'][i%4]:icon;document.body.append(p);let a=i*Math.PI/8;p.animate([{transform:'scale(.3)'},{transform:'translate('+Math.cos(a)*145+'px,'+Math.sin(a)*160+'px) rotate(70deg)',opacity:0}],{duration:950}).onfinish=()=>p.remove()}}
+function save(d,msg,icon){if(!balance(d)){alert('交換したチケットが足りなくなるよ。先に履歴から交換を取り消してね。');return}
+ data[kid]=d;try{localStorage.setItem(key,JSON.stringify(data))}catch{$('status').textContent='この画面を閉じると記録が消えます'}$('box').close();render();show(msg);if(icon){eventSound(d,icon);celebrate(icon)}}
+function icon(id){return '<svg aria-hidden="true" viewBox="0 0 '+(id==='star'?'56 56':'100 96')+'"><use href="#'+id+'"/></svg>'}
+const paths=['M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z','M3 9h18v4H3zM5 13v8h14v-8M12 9v12M12 9C1 9 6 -3 12 9C18 -3 23 9 12 9','M4 20V10h3v10zM11 20V4h3v16zM18 20v-7h3v7z','M3 12a9 9 0 1 0 9-9 9 9 0 0 0-9 9M12 7v6l4 2'];
+function nav(id,arr,current,k){$(id).innerHTML=arr.map((s,i)=>'<button aria-pressed="'+(i===current)+'" class="'+(i===current?'on':'')+'" onclick="'+k+'='+i+';render();window.scrollTo(0,0)">'+(id==='kids'?icon('pet'+i)+s.split(' ')[1]:'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="'+paths[i]+'"/></svg>'+s)+'</button>').join('')}
+function row(s,sub,action,label,off=false){let j=s.indexOf(' ');return '<article class="row"><div class="item">'+(j>0&&j<6&&s!=='おためし ★25'&&!s.startsWith('おためし')?'<span class="badge">'+s.slice(0,j)+'</span><div><h3>'+s.slice(j+1):'<div><h3>'+s)+'</h3><small>'+sub+'</small></div></div>'+(action?'<button onclick="'+action+'" '+(off?'disabled':'')+'>'+label+'</button>':'')+'</article>'}
+function rules(d){return d.rules||acts.map(a=>[a[1],1])}
+function summary(d,i){let [q,r]=rules(d)[i];return q+acts[i][2]+'で ★ '+r+'個'}
+
+function removed(d,i){return (d.removed||[]).includes(i)}
+function choose(){
+ const d=data[kid]
+ let active='',inactive=''
+ acts.forEach(([name],i)=>{
+ const title='<div><b>'+name+'</b><br><small>'+summary(d,i)+'</small></div>'
+ if(removed(d,i))inactive+='<div class="rule">'+title+'<button type="button" onclick="restoreRule('+i+')">戻す</button></div>'
+ else active+='<div class="rule">'+title+'<div><button type="button" onclick="condition('+i+')">編集</button> <button class="discard" type="button" onclick="deleteRule('+i+')">削除</button></div></div>'
+ })
+ modal(memberName(kid)+'のスタンプ条件',(active||'<p>使う条件を下から戻してね。</p>')+(inactive?'<details '+(!active?'open':'')+'><summary>削除した条件（'+d.removed.length+'）</summary>'+inactive+'</details>':''),'完了',()=>$('box').close())
+}
+function deleteRule(i){
+ $('box').close()
+ modal('この条件を削除する？','<p>'+memberName(kid)+'の「'+acts[i][0]+'」をスタンプ画面から外します。</p><p>獲得したスタンプ、チケット、過去の記録は残ります。</p><p><small>「削除した条件」からいつでも戻せます。</small></p>','削除する',d=>{
+ d.removed=[...new Set([...(d.removed||[]),i])]
+ save(d,'条件を削除したよ')
+ choose()
+ })
+}
+function restoreRule(i){
+ const d=structuredClone(data[kid])
+ d.removed=d.removed.filter(x=>x!==i)
+ save(d,'条件を戻したよ')
+ choose()
+}
+function condition(i){$('box').close();let [q,r]=rules(data[kid])[i];modal(acts[i][0]+'の条件','<div class="fields">'+num('unit','量（'+acts[i][2]+'）',q,9999)+num('award','スタンプ（個）',r,99)+'</div><p id="calc"></p><p><small>次に押す分から適用します。これまでの記録は変わりません。</small></p>','保存する',d=>{d.rules=rules(d);d.rules[i]=[+$('unit').value,+$('award').value];save(d,'スタンプ条件を変更したよ')});$('unit').oninput=$('award').oninput=()=>$('calc').textContent=$('unit').value+acts[i][2]+'で ★ '+$('award').value+'個';$('unit').oninput()}
+function earn(i){if(removed(data[kid],i))return;let [a,,u]=acts[i],[n,r]=rules(data[kid])[i];modal(a,num('amount','まとめて入力（'+u+'）',n,n*999,n)+'<small>'+summary(data[kid],i)+'</small><p id="calc"></p><button type="button" class="change" onclick="$(\'box\').close();condition('+i+')">条件を編集</button><p></p>','スタンプを押す',d=>{let amount=+$('amount').value,q=amount/n*r,b=balance(d);d.log.push({a:i,n:q,amount,unit:n,award:r,time:Date.now()});let diff=balance(d).tickets-b.tickets;save(d,diff?'👏 おめでとう！\n🎟️ チケット'+diff+'枚ゲット！':'★ '+q+'個 押したよ！',diff?'🎟️':'⭐')});$('amount').oninput=()=>$('calc').textContent=$('amount').validity.valid?'★ '+$('amount').value/n*r+'個':n+u+'ずつ入力してね';$('amount').oninput()}
+function quantity(e){return e.amount??e.n*acts[e.a][1]}
+function recorded(e){return e.a<0?'おためし':acts[e.a][0]+' '+quantity(e)+acts[e.a][2]}
+function stamp(n,on){return '<i class="'+(on?'yes':'empty')+'">'+(on?icon('star'):'')+'<span>'+n+'</span></i>'}
+function monthStart(date=new Date()){return new Date(date.getFullYear(),date.getMonth(),1)}
+let viewing=monthStart(), picked=new Date().getDate()
+function moveMonth(step){
+ viewing=step?new Date(viewing.getFullYear(),viewing.getMonth()+step,1):monthStart()
+ picked=+viewing===+monthStart()?new Date().getDate():0
+ render()
+}
+function monthStats(d,start){
+ const end=new Date(start.getFullYear(),start.getMonth()+1,1)
+ const days=Array.from({length:new Date(+end-1).getDate()},()=>({total:0,entries:[]}))
+ let total=0
+ const counts=acts.map(()=>({qty:0,stars:0}))
+ for(const e of d.log){
+  if(e.cost||!(e.a>=0)||e.time<+start||e.time>=+end)continue
+  const day=days[new Date(e.time).getDate()-1]
+  day.total+=e.n;day.entries.push(e);total+=e.n
+  counts[e.a].qty+=quantity(e);counts[e.a].stars+=e.n
+ }
+ return {total,days,counts,active:days.filter(d=>d.total).length}
+}
+function calendar(d){
+ const {total,days,counts,active}=monthStats(d,viewing)
+ const now=new Date(),month=viewing.getMonth()+1,year=viewing.getFullYear(),current=+monthStart(now)===+viewing
+ const monday=new Date(now);monday.setHours(0,0,0,0);monday.setDate(monday.getDate()-(monday.getDay()+6)%7)
+ const week=acts.map(()=>0)
+ for(const e of d.log)if(e.a>=0&&e.time>=+monday&&e.time<=+now)week[e.a]+=quantity(e)
+ let html='<section class="calendar"><div class="row"><button aria-label="前の月" onclick="moveMonth(-1)">‹</button><h3>'+year+'年 '+month+'月</h3><button aria-label="次の月" onclick="moveMonth(1)" '+(current?'disabled':'')+'>›</button></div>'
+ html+='<div class="totals"><div>もらったスタンプ<br><b>★ '+total.toLocaleString('ja-JP')+'</b> 個</div><div>がんばった日<br><b>'+active+'</b> 日</div></div>'
+ html+='<div class="days">'+[...'日月火水木金土'].map(w=>'<small>'+w+'</small>').join('')+'<div></div>'.repeat(viewing.getDay())
+ days.forEach(({total:n},i)=>{
+ const num=i+1,today=current&&now.getDate()===num
+ html+='<button class="'+(n?'scored ':'')+(today?'today':'')+'" aria-pressed="'+(num===picked)+'" aria-label="'+month+'月'+num+'日、スタンプ'+n+'個" onclick="picked='+num+';render()">'+num+'<strong style="font-size:'+(n>=10000?10:n>=100?12:14)+'px">'+(n?(n<100?'★':'')+n:'')+'</strong></button>'
+ })
+ html+='</div><small>日付をタップすると、その日の内訳が見られるよ</small>'
+ if(picked&&days[picked-1]){
+  const day=days[picked-1]
+  html+='<div class="detail"><div class="row"><b>'+month+'月'+picked+'日</b><b>★ '+day.total+' 個</b></div>'
+  html+=day.entries.map(e=>'<div class="row"><span>'+recorded(e)+'</span><b>＋'+e.n+'個</b></div>').join('')||'<small>この日の記録はありません</small>'
+  html+='</div>'
+ }
+ html+='<p><small>交換した分も含みます。'+(d.sample?'おためしの25個は除きます。':'')+'</small></p></section><h2>'+month+'月のがんばり</h2>'
+ return html+acts.map(([a,,u],i)=>removed(d,i)&&!counts[i].stars&&!(current&&week[i])?'':row(a,month+'月 '+counts[i].qty+u+'　★ '+counts[i].stars+'個'+(current?'　今週 '+week[i]+u:''))).join('')
+}
+function render(){$('card').hidden=page===2;let d=data[kid],{stars,tickets}=balance(d);let [ink,soft,pop]=themes[d.color??kid];document.body.style.cssText='--ink:'+ink+';--soft:'+soft+';--pop:'+pop;
+memberBar();nav('tabs',tabs,page,'page');
+$('card').innerHTML='<button class="row ticket" onclick="page=1;render()"><strong>🎟 ごほうびチケット</strong><b>'+tickets+' 枚</b></button><div class="hero">'+portrait(d.avatar)+'<div><h2>あと <b>'+(d.goal-stars)+'</b> 個でチケット1枚！</h2><small>スタンプ　'+stars+' / '+d.goal+' 個</small></div></div>'+(page===0?'<div class="grid" aria-hidden="true">'+Array.from({length:d.goal},(_,i)=>stamp(i+1,i<stars)).join('')+'</div>':'');
+let s='';
+if(page===0)s=acts.map(([a],i)=>removed(d,i)?'':row(a,summary(d,i),'earn('+i+')','＋ 押す')).join('')||'<section>「条件を編集」から、使う条件を戻してね。</section>';
+if(page===1)s=shop(d,tickets);
+if(page===2)s=calendar(d)
+if(page===3)s=d.log.map((e,i)=>row(e.cost?receipt(e)+' −'+e.cost+'枚':recorded(e)+' ★'+e.n,new Date(e.time).toLocaleString('ja-JP'),'edit('+i+')',e.cost?'取消':'編集')).reverse().join('')||'まだ履歴がありません';
+$('list').innerHTML='<div class="row heading"><h2>'+['今日のがんばり','ごほうび交換所','月のふりかえり','これまでの履歴'][page]+'</h2>'+(page===0?'<button onclick="choose()">✎ 条件を編集</button>':page===1?'<button onclick="manageGifts()">✎ ごほうびを編集</button>':page===2?'<button onclick="moveMonth(0)">今月</button>':'')+'</div>'+s}
+function modal(title,body,ok,fn){let b=$('box');b.innerHTML='<form><h2>'+title+'</h2>'+body+'<div class="row"><button type="button" onclick="$(\'box\').close()">やめる</button><button class="primary">'+ok+'</button></div></form>';b.firstChild.onsubmit=e=>{e.preventDefault();fn(structuredClone(data[kid]))};b.showModal()}
+function num(id,label,n,max=9999,step=1){return '<label>'+label+'<input required id="'+id+'" type="number" min="'+step+'" max="'+max+'" step="'+step+'" value="'+n+'"></label>'}
+const giftIcons=['🎮','📺','💖','🍨','🛍️','🎁','🍰','🧸','📚','🎵','⚽','🎡']
+function rewards(d){return d.rewards??gifts.map((g,i)=>({icon:g.split(' ')[0],name:g.slice(g.indexOf(' ')+1),price:d.prices[i]}))}
+function labelGift(g){return g.icon+' '+clean(g.name)}
+function receipt(e){return clean(e.title??gifts[e.g])}
+function shop(d,tickets){
+ return rewards(d).map((g,i)=>g.hidden?'':row(labelGift(g),'🎟️ '+g.price+'枚','exchange('+i+')',tickets>=g.price?'交換する':'あと'+(g.price-tickets)+'枚',tickets<g.price)).join('')||'<section>「ごほうびを編集」から追加するか、削除したごほうびを戻してね。</section>'
+}
+function manageGifts(){
+ $('box').close()
+ let active='',hidden=''
+ rewards(data[kid]).forEach((g,i)=>{
+ const item='<div class="rule gift"><div><b>'+labelGift(g)+'</b><br><small>チケット '+g.price+'枚</small></div>'
+ if(g.hidden)hidden+=item+'<button type="button" onclick="restoreGift('+i+')">戻す</button></div>'
+ else active+=item+'<div><button type="button" onclick="changeGift('+i+')">編集</button> <button class="discard" type="button" onclick="removeGift('+i+')">削除</button></div></div>'
+ })
+ modal(memberName(kid)+'のごほうび','<button type="button" onclick="changeGift()">＋ ごほうびを追加</button>'+active+(hidden?'<details '+(!active?'open':'')+'><summary>削除したごほうび</summary>'+hidden+'</details>':''),'完了',()=>$('box').close())
+}
+function changeGift(i=-1){
+ $('box').close()
+ const g=i<0?{name:'',price:1,icon:'🎁'}:rewards(data[kid])[i]
+ modal(i<0?'ごほうびを追加':'ごほうびを編集','<label>ごほうびの名前<input id="giftName" maxlength="30" required value="'+clean(g.name)+'" placeholder="例　好きな絵本を1冊"></label><fieldset><legend>マーク</legend>'+giftIcons.map(a=>'<label><input type="radio" name="mark" value="'+a+'" '+(g.icon===a?'checked':'')+'><span>'+a+'</span></label>').join('')+'</fieldset>'+num('giftPrice','必要なチケット（枚）',g.price)+'<small id="warning" role="alert">交換済みの履歴は変わりません。</small>',i<0?'追加する':'保存する',d=>{
+ const name=$('giftName').value.trim(),price=+$('giftPrice').value
+ if(!name){$('warning').textContent='名前を入力してね';return}
+ if(!Number.isInteger(price)||price<1||price>9999)return
+ d.rewards=rewards(d)
+ d.rewards[i<0?d.rewards.length:i]={name,price,icon:$('box').firstChild.elements.mark.value}
+ save(d,'ごほうびを保存したよ')
+ })
+}
+function removeGift(i){
+ $('box').close()
+ modal('ごほうびを削除する？','<p>'+memberName(kid)+'の交換所から「'+labelGift(rewards(data[kid])[i])+'」を外します。</p><p>交換履歴とチケット残高は変わりません。あとから戻せます。</p>','削除する',d=>{
+ d.rewards=rewards(d);d.rewards[i].hidden=true;save(d,'ごほうびを削除したよ');manageGifts()
+ })
+}
+function restoreGift(i){
+ const d=structuredClone(data[kid]);d.rewards[i].hidden=false;save(d,'ごほうびを戻したよ');manageGifts()
+}
+function exchange(i){
+ const g=rewards(data[kid])[i]
+ if(!g||g.hidden||balance(data[kid]).tickets<g.price)return
+ modal(labelGift(g),'<p>チケットを'+g.price+'枚使う？　残り '+(balance(data[kid]).tickets-g.price)+'枚</p>','交換する',d=>{
+ d.log.push({g:i,title:g.icon+' '+g.name,cost:g.price,time:Date.now()});save(d,g.name+'と交換したよ！','🎉')
+ })
+}
+function edit(i){let e=data[kid].log[i];if(e.cost)return modal('交換を取り消す？','<p>'+receipt(e)+'　'+e.cost+'枚戻ります</p>','取り消す',d=>{d.log.splice(i,1);save(d,'チケットを戻したよ')});let unit=e.unit||acts[e.a]?.[1]||1,award=e.award||1;modal('記録の編集',(e.a<0?num('qty','スタンプ数',e.n):num('qty',acts[e.a][0]+'（'+acts[e.a][2]+'）',quantity(e),unit*999,unit)+'<p>記録時の条件　'+unit+acts[e.a][2]+'で ★ '+award+'個</p>')+'<button type="button" id="del">この記録を削除</button><p></p>','保存',d=>{let q=+$('qty').value;d.log[i].n=q/unit*award;if(e.a>=0)d.log[i].amount=q;save(d,'更新したよ')});$('del').onclick=()=>{if(confirm('この記録を削除しますか？')){let d=structuredClone(data[kid]);d.log.splice(i,1);save(d,'削除しました')}}}
+let audioCtx
+function soundSettings(d){
+ return '<div class="sounds"><label class="row">効果音<input id="soundOn" type="checkbox" role="switch" onchange="toggleSound()" '+(d.sound?'checked':'')+'></label><div id="samples" '+(d.sound?'':'hidden')+'><label>音量 <output id="volumeText">'+(d.volume??40)+'%</output><input id="volume" type="range" min="5" max="100" step="5" value="'+(d.volume??40)+'" oninput="document.getElementById(&quot;volumeText&quot;).textContent=this.value+&quot;%"></label><small>タップして試し聴き</small><div class="row">'+['スタンプ','チケット','交換'].map((s,i)=>'<button type="button" onclick="previewEffect('+i+')">'+s+'</button>').join('')+'</div></div><small id="audioMsg" role="status"></small></div>'
+}
+function toggleSound(){$('samples').hidden=!$('soundOn').checked}
+function previewEffect(i){if($('soundOn').checked)playEffect(i,+$('volume').value,true)}
+function eventSound(d,icon){
+ const i=['⭐','🎟️','🎉'].indexOf(icon)
+ if(d.sound&&i>=0)playEffect(i,d.volume??40)
+}
+async function playEffect(i,volume,preview=false){
+ try{
+ const AC=window.AudioContext||window.webkitAudioContext
+ if(!audioCtx||audioCtx.state==='closed')audioCtx=new AC()
+ const c=audioCtx
+ if(c.state!=='running')await c.resume()
+ const now=c.currentTime+.008
+ function pop(delay,start,end,duration,gain){
+ const t=now+delay,o=c.createOscillator(),v=c.createGain()
+ o.type='sine'
+ o.frequency.setValueAtTime(start,t)
+ o.frequency.exponentialRampToValueAtTime(end,t+duration*.72)
+ v.gain.setValueAtTime(0,t)
+ v.gain.linearRampToValueAtTime(gain*volume/100,t+.007)
+ v.gain.exponentialRampToValueAtTime(.00001,t+duration)
+ o.connect(v);v.connect(c.destination);o.start(t);o.stop(t+duration+.01)
+ o.onended=()=>{o.disconnect();v.disconnect()}
+ }
+ if(i===0){pop(0,380,1020,.14,.34);pop(.012,740,1710,.08,.07)}
+ function chime(t,hz,len,level){
+  pop(t,hz*1.012,hz,len,level)
+  pop(t,hz*2.01,hz*2,len*.56,level*.23)
+  pop(t+.012,hz*3.03,hz*3,len*.28,level*.07)
+ }
+ if(i===1){
+  pop(0,420,840,.12,.12)
+  chime(.025,659.25,.37,.23)
+  chime(.139,880,.42,.21)
+  chime(.238,1108.73,.77,.21)
+  chime(.28,1318.51,.62,.075)
+ }
+ if(i===2){
+  pop(0,260,570,.18,.14)
+  chime(.018,523.25,.46,.22)
+  chime(.142,783.99,.39,.23)
+  chime(.248,659.25,.36,.19)
+  chime(.398,1046.5,.8,.21)
+  chime(.426,783.99,.84,.10)
+  chime(.461,1318.51,.78,.13)
+  chime(.57,1567.98,.60,.065)
+  chime(.694,2093,.5,.038)
+ }
+ }catch{
+ const msg='音を再生できませんでした。ブラウザの音声設定を確認してね。'
+ if(preview&&$('audioMsg'))$('audioMsg').textContent=msg
+ else show(msg)
+ }
+}
+function settings(){let x=data[kid];modal(memberName(kid)+'の設定',soundSettings(x)+'<button type="button" onclick="profile(true)">メンバーを編集</button> <button type="button" onclick="$(\'box\').close();choose()">スタンプの条件を編集</button>'+num('goal','チケット1枚に必要なスタンプ数',x.goal,90)+'<small>変更すると過去のスタンプも再計算します。交換済みの料金は変わりません。</small>'+'<p><button type="button" onclick="manageGifts()">ごほうびを編集</button></p>','保存',d=>{d.goal=+$('goal').value;d.sound=$('soundOn').checked;d.volume=+$('volume').value;save(d,'設定を保存したよ')})}
+const animals=['うさぎ','ねこ','こいぬ','くま','パンダ','ひよこ','きつね','コアラ','かえる','ライオン','ハムスター','ユニコーン']
+const themes=[['#b4385b','#ffe5eb','#ee6684'],['#61489d','#eae2ff','#9173df'],['#126d63','#d6f6ed','#38b4a1'],['#99500b','#ffedcd','#ea9739'],['#29599e','#e1eeff','#689fea'],['#55721c','#edf7cc','#89ac45']]
+function clean(s){return s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;')}
+function restoreMembers(){
+ data.forEach((d,i)=>{d.nick??=names[i]?.slice(3)||'メンバー'+(i+1);d.avatar??=i;d.color??=i;d.sample=false})
+}
+restoreMembers()
+function memberName(i){return '<span class="miniPet">'+portrait(data[i].avatar)+'</span> '+clean(data[i].nick)}
+function portrait(i){return icon('pet'+i)}
+function memberBar(){
+ $('kids').innerHTML=data.map((m,i)=>'<button class="'+(i===kid?'on':'')+'" aria-pressed="'+(i===kid)+'" onclick="kid='+i+';render()">'+portrait(m.avatar)+'<span>'+clean(m.nick)+'</span></button>').join('')
+ $('addMember').disabled=data.length>=6
+ $('addMember').textContent=data.length>=6?'6人まで登録済み':'＋ メンバーを追加'
+ $('count').textContent='メンバー '+data.length+' / 6人'
+}
+function profile(editing=false){
+ if(!editing&&data.length>=6)return
+ $('box').close()
+ let m=editing?data[kid]:{nick:'',avatar:animals.findIndex((_,i)=>!data.some(x=>x.avatar===i)),color:themes.findIndex((_,i)=>!data.some(x=>x.color===i))}
+ let html='<label>名前（12文字まで）<input id="nickname" required maxlength="12" autocomplete="off" placeholder="例　ニックネーム" value="'+clean(m.nick)+'"></label><fieldset class="pets"><legend>キャラクター</legend>'+animals.map((a,i)=>'<label><input type="radio" name="avatar" aria-label="'+a+'" value="'+i+'" '+(i===m.avatar?'checked':'')+'><span>'+portrait(i)+'</span></label>').join('')+'</fieldset><fieldset><legend>テーマカラー</legend>'+themes.map((t,i)=>'<label><input type="radio" name="theme" value="'+i+'" '+(i===m.color?'checked':'')+'><span aria-label="'+['ピンク','むらさき','ミント','オレンジ','ブルー','黄緑'][i]+'" style="color:'+t[2]+'">●</span></label>').join('')+'</fieldset><small id="warning" role="alert">'+(editing?'これまでの記録はそのまま残ります。':'スタンプ0個、チケット0枚からスタート！')+'</small>'
+ if(editing&&data.length>1)html+='<button type="button" class="remove" onclick="removeMember()">このメンバーを削除</button>'
+ modal(editing?'メンバーを編集':'メンバーを追加',html,editing?'保存する':'追加する',d=>{
+ const f=$('box').firstChild.elements
+ updateMember(editing,$('nickname').value.trim(),+f.avatar.value,+f.theme.value)
+ })
+}
+function updateMember(editing,nick,avatar,color){
+ if(!nick||nick.length>12){$('warning').textContent='名前を1〜12文字で入力してね';return}
+ if(data.some((d,i)=>(!editing||i!==kid)&&d.nick===nick)){$('warning').textContent='同じ名前の人がいるよ。別の名前にしてね';return}
+ if(!editing){
+ if(data.length>=6)return
+ kid=data.length;page=0;viewing=monthStart();picked=new Date().getDate()
+ }
+ let d=editing?structuredClone(data[kid]):{...fresh(),log:[],sample:false}
+ save({...d,nick,avatar,color},editing?'変更を保存したよ':nick+'を追加したよ')
+}
+function removeMember(){
+ if(data.length<=1)return
+ $('box').close()
+ modal('メンバーを削除','<p>'+memberName(kid)+'のスタンプ、チケット、履歴、設定もすべて削除されます。元には戻せません。</p>','削除する',()=>{
+ data.splice(kid,1);kid=0;page=0;save(data[0],'削除しました')
+ })
+}
+function reset(){
+ const m=data[kid],n=m.sample?25:0
+ modal('データをリセット','<p>'+memberName(kid)+'の記録と設定を消して、スタンプ'+n+'個に戻す？</p>','リセット',()=>{let d=fresh();if(!m.sample)d.log=[];save({...d,nick:m.nick,avatar:m.avatar,color:m.color,sample:m.sample},n+'個に戻したよ')})
+}
+$('status').textContent='このブラウザ内だけに保存';render()
+if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>show('オフラインの準備ができませんでした'))
+</script></body></html>
