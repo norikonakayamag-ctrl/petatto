@@ -1,4 +1,4 @@
-const prefix='petatto:'+self.registration.scope+':',version=prefix+'1'
+const prefix='petatto:'+self.registration.scope+':',version=prefix+'2'
 const files=['./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png']
 self.addEventListener('install',event=>event.waitUntil(caches.open(version).then(c=>c.addAll(files))))
 self.addEventListener('activate',event=>event.waitUntil((async()=>{
@@ -21,3 +21,4 @@ self.addEventListener('fetch',event=>{
  }catch{return await c.match(key)||Response.error()}
  })())
 })
+

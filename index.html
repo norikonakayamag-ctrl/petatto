@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./apple-touch-icon.png"><link rel="icon" href="./icon-192.png"><meta name="theme-color" content="#ffe5eb"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ぺたっと！"><title>ぺたっと！ ごほうびチケット</title>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./apple-touch-icon.png"><link rel="icon" href="./icon-192.png"><meta name="theme-color" content="#ffe5eb"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ぺたっと！"><title>ぺたっと！ コインとチケット</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#fff9f4;color:#402e43;font:16px/1.55 "Hiragino Maru Gothic ProN",sans-serif;--ink:#aa385a;--soft:#ffe4ea;--pop:#eb5774}main{width:min(100%,510px);margin:auto;padding:20px 15px 60px}header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:8px}header{font-size:24px;color:var(--ink);font-weight:900}small{font-size:13px;color:#715e6b}button,input,select{font:inherit;color:inherit;border:0;border-radius:14px;padding:10px;background:white;min-height:44px;max-width:100%}button{font-weight:bold;cursor:pointer;color:var(--ink)}button:active{transform:scale(.96)}nav{margin:14px 0}nav button{flex:1;background:transparent;font-size:15px;padding:9px 3px}button.on,.primary{background:var(--ink);color:white}section,dialog{background:white;border-radius:24px;padding:18px;border:1px solid #f3e5df;box-shadow:0 5px 0 #502b4409}section{text-align:center}h2{font-size:19px;margin:10px 0}h3{font-size:16px;margin:0}.ticket{background:var(--soft);color:var(--ink);padding:12px 18px;border-radius:12px;mask:radial-gradient(circle 9px at 0 50%,transparent 95%,black),radial-gradient(circle 9px at 100% 50%,transparent 95%,black);mask-composite:intersect}.ticket b{font-size:25px;border-left:2px dashed #ffffff;padding-left:14px}.grid{display:grid;grid-template-columns:repeat(5, minmax(0,1fr));gap:6px;margin:14px auto;max-width:340px}.grid i{display:grid;place-items:center;aspect-ratio:1;background:#f6f2ef;border-radius:50%;font-style:normal;color:#b6a7a5;font-size:20px}.grid .yes{background:var(--soft);color:var(--pop);box-shadow:inset 0 0 0 2px var(--pop);transform:rotate(-10deg)}article{padding:12px;margin:8px 0;border-radius:18px;background:white;text-align:left}article button,dialog button,select,input{background:var(--soft)}button:disabled{opacity:.52;cursor:default}dialog{width:min(92%,405px)}dialog::backdrop{background:#30162b66}label{display:block;margin:10px 0}input{width:100%}footer{text-align:center;margin-top:22px}#note{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);background:#402e43;color:white;border-radius:18px;padding:12px 20px;width:max-content;max-width:94%;pointer-events:none;z-index:5}#note:empty{display:none}em{font-style:normal;font-size:26px;position:fixed;left:50%;top:45%;pointer-events:none;z-index:4}p{margin:8px 0}
 </style>
@@ -297,10 +297,10 @@ function balance(d){
 }
 function miniCard(d){
  const {mini,progress}=balance(d)
- return '<button class="minicard" onclick="page=1;render()"><strong>🎁 ミニごほうび　'+mini+'回分</strong><small>あと'+(5-progress)+'個で＋1回</small></button>'
+ return '<button class="minicard" onclick="page=1;render()"><strong>🪙 コイン　'+mini+'枚</strong><small>あと'+(5-progress)+'個でコイン1枚</small></button>'
 }
 function show(msg){clearTimeout(timer);$('note').textContent=msg;timer=setTimeout(()=>$('note').textContent='',2700)}
-function celebrate(icon){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;for(let i=0;i<16;i++){let p=document.createElement('em');p.textContent=icon==='🎟️'?['👏','🎊','✨','🎟️'][i%4]:icon;document.body.append(p);let a=i*Math.PI/8;p.animate([{transform:'scale(.3)'},{transform:'translate('+Math.cos(a)*145+'px,'+Math.sin(a)*160+'px) rotate(70deg)',opacity:0}],{duration:950}).onfinish=()=>p.remove()}}
+function celebrate(icon){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;for(let i=0;i<16;i++){let p=document.createElement('em');p.textContent=icon==='🎫'?['👏','🎊','✨','🎫'][i%4]:icon;document.body.append(p);let a=i*Math.PI/8;p.animate([{transform:'scale(.3)'},{transform:'translate('+Math.cos(a)*145+'px,'+Math.sin(a)*160+'px) rotate(70deg)',opacity:0}],{duration:950}).onfinish=()=>p.remove()}}
 function save(d,msg,icon){if(!balance(d)){alert('交換済みのごほうびに必要な分が足りなくなるよ。先に履歴から交換を取り消してね。');return}
  data[kid]=d;try{persistFamily(JSON.stringify(data))}catch{problem='保存できませんでした。今すぐバックアップを保存してね。';syncStatus();alert(problem);$('box').close();render();return}$('box').close();render();show(msg);if(icon){eventSound(d,icon);celebrate(icon)}}
 function icon(id){return '<svg aria-hidden="true" viewBox="0 0 '+(id==='star'?'56 56':'100 96')+'"><use href="#'+id+'"/></svg>'}
@@ -358,7 +358,7 @@ function choose(){
 }
 function deleteRule(i){
  $('box').close()
- modal('この条件を削除する？','<p>'+memberName(kid)+'の「'+activities(data[kid])[i][0]+'」をスタンプ画面から外します。</p><p>獲得したスタンプ、チケット、過去の記録は残ります。</p><p><small>「削除した条件」からいつでも戻せます。</small></p>','削除する',d=>{
+ modal('この条件を削除する？','<p>'+memberName(kid)+'の「'+activities(data[kid])[i][0]+'」をスタンプ画面から外します。</p><p>獲得したスタンプ、コイン、チケット、過去の記録は残ります。</p><p><small>「削除した条件」からいつでも戻せます。</small></p>','削除する',d=>{
  d.removed=[...new Set([...(d.removed||[]),i])]
  save(d,'条件を削除したよ')
  choose()
@@ -383,9 +383,9 @@ function amountStep(mult){
  el.oninput()
 }
 function earn(i){if($('box').open)$('box').close();if(removed(data[kid],i))return;let [a,,u]=activities(data[kid])[i],[n,r]=rules(data[kid])[i];modal(a,'<label for="amount">まとめて入力（'+u+'）</label><div class="stepper"><button type="button" aria-label="減らす" onclick="amountStep(-1)">−</button><input id="amount" type="number" inputmode="numeric" min="'+n+'" step="'+n+'" max="'+(n*999)+'" value="'+n+'" required><button type="button" aria-label="増やす" onclick="amountStep(1)">＋</button></div>'+'<small>'+summary(data[kid],i)+'</small><p id="calc"></p><button type="button" class="change" onclick="$(\'box\').close();condition('+i+')">条件を編集</button><p></p>','スタンプを押す',d=>{let amount=+$('amount').value;if(!Number.isInteger(amount)||amount<n||amount>n*999||amount%n){$('calc').textContent=n+u+'ずつ、'+(n*999)+u+'まで入力してね';return}let q=amount/n*r,b=balance(d);d.log.push({a:i,n:q,amount,unit:n,award:r,time:Date.now(),...(i>=acts.length?{task:a}: {})});let after=balance(d),diff=after.tickets-b.tickets,bonus=after.mini-b.mini
-let msg=diff?'👏 おめでとう！\n🎟️ チケット'+diff+'枚ゲット！':'★ '+q+'個 押したよ！'
-if(bonus)msg+='\n🎁 ミニごほうび ＋'+bonus+'回分！'
-save(d,msg,diff?'🎟️':bonus?'🎁':'⭐')});$('amount').oninput=()=>$('calc').textContent=$('amount').validity.valid?'★ '+$('amount').value/n*r+'個':n+u+'ずつ入力してね';$('amount').oninput()}
+let msg=diff?'👏 おめでとう！\n🎫 チケット'+diff+'枚ゲット！':'★ '+q+'個 押したよ！'
+if(bonus)msg+='\n🪙 コイン ＋'+bonus+'枚！'
+save(d,msg,diff?'🎫':bonus?'🪙':'⭐')});$('amount').oninput=()=>$('calc').textContent=$('amount').validity.valid?'★ '+$('amount').value/n*r+'個':n+u+'ずつ入力してね';$('amount').oninput()}
 function quantity(e){return e.amount??e.n*acts[e.a][1]}
 function recorded(e){return e.a<0?'おためし':(e.task||activities(data[kid])[e.a][0])+' '+quantity(e)+activities(data[kid])[e.a][2]}
 function stamp(n,on){return '<i class="'+(on?'yes':'empty')+'">'+(on?icon('star'):'')+'<span>'+n+'</span></i>'}
@@ -434,13 +434,13 @@ function calendar(d){
 }
 function render(){$('card').hidden=page===2;let d=data[kid],{stars,tickets}=balance(d);let [ink,soft,pop]=themes[d.color??kid];document.body.style.cssText='--ink:'+ink+';--soft:'+soft+';--pop:'+pop;
 memberBar();nav('tabs',tabs,page,'page');
-$('card').innerHTML='<button class="row ticket" onclick="page=1;render()"><strong>🎟 ごほうびチケット</strong><b>'+tickets+' 枚</b></button>'+miniCard(d)+'<div class="hero">'+portrait(d.avatar)+'<div><h2>あと <b>'+(d.goal-stars)+'</b> 個でチケット1枚！</h2><small>スタンプ　'+stars+' / '+d.goal+' 個</small></div></div>'+(page===0?'<div class="grid" role="button" tabindex="0" aria-label="スタンプを押す項目を選ぶ" onclick="pickActivity()" onkeydown="if(event.keyCode===13||event.keyCode===32){event.preventDefault();pickActivity()}">'+Array.from({length:d.goal},(_,i)=>stamp(i+1,i<stars)).join('')+'</div><small class="hint">マスをタップしてスタンプを押す</small>':'');
+$('card').innerHTML='<button class="row ticket" onclick="page=1;render()"><strong>🎫 チケット</strong><b>'+tickets+' 枚</b></button>'+miniCard(d)+'<div class="hero">'+portrait(d.avatar)+'<div><h2>あと <b>'+(d.goal-stars)+'</b> 個でチケット1枚！</h2><small>スタンプ　'+stars+' / '+d.goal+' 個</small></div></div>'+(page===0?'<div class="grid" role="button" tabindex="0" aria-label="スタンプを押す項目を選ぶ" onclick="pickActivity()" onkeydown="if(event.keyCode===13||event.keyCode===32){event.preventDefault();pickActivity()}">'+Array.from({length:d.goal},(_,i)=>stamp(i+1,i<stars)).join('')+'</div><small class="hint">マスをタップしてスタンプを押す</small>':'');
 let s='';
 if(page===0)s=activities(d).map(([a],i)=>removed(d,i)?'':row(a,summary(d,i),'earn('+i+')','＋ 押す')).join('')||'<section>「条件を編集」から、使う条件を戻してね。</section>';
 if(page===0)s='<button type="button" class="addtask" onclick="addCondition()">＋ 条件を追加</button>'+s
 if(page===1)s=shop(d,tickets);
 if(page===2)s=calendar(d)
-if(page===3)s=d.log.map((e,i)=>row(e.cost?receipt(e)+(e.mini?' ミニ −'+e.cost+'回分':' −'+e.cost+'枚'):recorded(e)+' ★'+e.n,new Date(e.time).toLocaleString('ja-JP'),'edit('+i+')',e.cost?'取消':'編集')).reverse().join('')||'まだ履歴がありません';
+if(page===3)s=d.log.map((e,i)=>row(e.cost?receipt(e)+(e.mini?' 🪙 コイン −'+e.cost+'枚':' 🎫 チケット −'+e.cost+'枚'):recorded(e)+' ★'+e.n,new Date(e.time).toLocaleString('ja-JP'),'edit('+i+')',e.cost?'取消':'編集')).reverse().join('')||'まだ履歴がありません';
 $('list').innerHTML='<div class="row heading"><h2>'+['今日のがんばり','ごほうび交換所','月のふりかえり','これまでの履歴'][page]+'</h2>'+(page===0?'<button onclick="choose()">✎ 条件を編集</button>':page===1?'<button onclick="manageGifts()">✎ ごほうびを編集</button>':page===2?'<button onclick="moveMonth(0)">今月</button>':'')+'</div>'+s}
 function copyData(d){return JSON.parse(JSON.stringify(d))}
 function modal(title,body,ok,fn){let b=$('box');b.innerHTML='<form><h2>'+title+'</h2>'+body+'<div class="row"><button type="button" onclick="$(\'box\').close()">やめる</button><button type="submit" class="primary">'+ok+'</button></div></form>';const f=b.firstChild;function apply(){if(b.firstChild!==f)return;fn(copyData(data[kid]))}f.onsubmit=e=>{e.preventDefault();apply()};if(ok==='スタンプを押す'&&f.querySelector){const submit=f.querySelector('.primary');submit.type='button';submit.onclick=apply}b.showModal()}
@@ -451,8 +451,8 @@ function rewards(d){
  if(d.miniReady||list.some(g=>g.mini))return list
  return [...list,{icon:'💖',name:'好きなシール1枚',price:1,mini:true},{icon:'🎵',name:'好きな曲を1曲選ぶ',price:1,mini:true}]
 }
-function giftCost(g){return g.mini?'🎁 ミニごほうび '+g.price+'回分':'🎟️ チケット '+g.price+'枚'}
-function spent(e){return e.mini?'ミニごほうび '+e.cost+'回分':'チケット '+e.cost+'枚'}
+function giftCost(g){return g.mini?'🪙 コイン '+g.price+'枚':'🎫 チケット '+g.price+'枚'}
+function spent(e){return e.mini?'コイン '+e.cost+'枚':'チケット '+e.cost+'枚'}
 function labelGift(g){return g.icon+' '+clean(g.name)}
 function receipt(e){return clean(e.title??gifts[e.g])}
 function shop(d,tickets){
@@ -462,10 +462,10 @@ function shop(d,tickets){
   return rewards(d).map((g,i)=>{
    if(g.hidden||!!g.mini!==mini)return ''
    const missing=g.price-available
-   return row(labelGift(g),giftCost(g),'exchange('+i+')',missing<=0?'交換する':mini?'あと'+(missing*5-b.progress)+'個':'あと'+missing+'枚',missing>0)
+   return row(labelGift(g),giftCost(g),'exchange('+i+')',missing<=0?'交換する':mini?'スタンプあと'+(missing*5-b.progress)+'個':'あと'+missing+'枚',missing>0)
   }).join('')||'<button onclick="changeGift(-1,'+mini+')">＋ ごほうびを追加</button>'
  }
- return '<p class="miniIntro">スタンプ5個ごとにミニごほうび1回分。交換しても、チケットまでのスタンプは減らないよ。</p><h3 class="miniTitle">🎁 ミニごほうび</h3>'+group(true)+'<h3 class="miniTitle">🎟️ チケットで交換</h3>'+group(false)
+ return '<p class="miniIntro">スタンプ5個ごとにコイン1枚。交換しても、チケットまでのスタンプは減らないよ。</p><h3 class="miniTitle">🪙 コインで交換</h3>'+group(true)+'<h3 class="miniTitle">🎫 チケットで交換</h3>'+group(false)
 }
 function manageGifts(){
  $('box').close()
@@ -480,7 +480,7 @@ function manageGifts(){
 function changeGift(i=-1,mini=false){
  $('box').close()
  const g=i<0?{name:'',price:1,icon:'🎁',mini}:rewards(data[kid])[i]
- modal(i<0?'ごほうびを追加':'ごほうびを編集','<label>ごほうびの名前<input id="giftName" maxlength="30" required value="'+clean(g.name)+'" placeholder="例　好きな絵本を1冊"></label><fieldset><legend>マーク</legend>'+giftIcons.map(a=>'<label><input type="radio" name="mark" value="'+a+'" '+(g.icon===a?'checked':'')+'><span>'+a+'</span></label>').join('')+'</fieldset>'+'<label>交換に使うもの<select class="giftselect" id="giftKind" onchange="document.getElementById(&quot;priceText&quot;).textContent=this.value===&quot;mini&quot;?&quot;必要な回数（回分）&quot;:&quot;必要なチケット（枚）&quot;"><option value="ticket">チケット</option><option value="mini" '+(g.mini?'selected':'')+'>ミニごほうび（5個で1回分）</option></select></label>'+num('giftPrice','<span id="priceText">'+(g.mini?'必要な回数（回分）':'必要なチケット（枚）')+'</span>',g.price)+'<small id="warning" role="alert">交換済みの履歴は変わりません。</small>',i<0?'追加する':'保存する',d=>{
+ modal(i<0?'ごほうびを追加':'ごほうびを編集','<label>ごほうびの名前<input id="giftName" maxlength="30" required value="'+clean(g.name)+'" placeholder="例　好きな絵本を1冊"></label><fieldset><legend>マーク</legend>'+giftIcons.map(a=>'<label><input type="radio" name="mark" value="'+a+'" '+(g.icon===a?'checked':'')+'><span>'+a+'</span></label>').join('')+'</fieldset>'+'<label>交換に使うもの<select class="giftselect" id="giftKind" onchange="document.getElementById(&quot;priceText&quot;).textContent=this.value===&quot;mini&quot;?&quot;必要なコイン（枚）&quot;:&quot;必要なチケット（枚）&quot;"><option value="ticket">チケット</option><option value="mini" '+(g.mini?'selected':'')+'>コイン（5個で1枚）</option></select></label>'+num('giftPrice','<span id="priceText">'+(g.mini?'必要なコイン（枚）':'必要なチケット（枚）')+'</span>',g.price)+'<small id="warning" role="alert">交換済みの履歴は変わりません。</small>',i<0?'追加する':'保存する',d=>{
  const name=$('giftName').value.trim(),price=+$('giftPrice').value
  if(!name){$('warning').textContent='名前を入力してね';return}
  if(!Number.isInteger(price)||price<1||price>9999)return
@@ -491,7 +491,7 @@ function changeGift(i=-1,mini=false){
 }
 function removeGift(i){
  $('box').close()
- modal('ごほうびを削除する？','<p>'+memberName(kid)+'の交換所から「'+labelGift(rewards(data[kid])[i])+'」を外します。</p><p>交換履歴とチケット残高は変わりません。あとから戻せます。</p>','削除する',d=>{
+ modal('ごほうびを削除する？','<p>'+memberName(kid)+'の交換所から「'+labelGift(rewards(data[kid])[i])+'」を外します。</p><p>交換履歴とコイン・チケットの残高は変わりません。あとから戻せます。</p>','削除する',d=>{
  d.rewards=rewards(d);d.miniReady=true;d.rewards[i].hidden=true;save(d,'ごほうびを削除したよ');manageGifts()
  })
 }
@@ -503,7 +503,7 @@ function exchange(i){
  if(!g||g.hidden)return
  const left=(g.mini?b.mini:b.tickets)-g.price
  if(left<0)return
- const message=g.mini?'ミニごほうびを'+g.price+'回分使う？　残り '+left+'回分</p><p>スタンプとチケットは減らないよ。':'チケットを'+g.price+'枚使う？　残り '+left+'枚'
+ const message=g.mini?'コインを'+g.price+'枚使う？　残り '+left+'枚</p><p>スタンプとチケットは減らないよ。':'チケットを'+g.price+'枚使う？　残り '+left+'枚'
  modal(labelGift(g),'<p>'+message+'</p>','交換する',d=>{
  d.log.push({g:i,title:g.icon+' '+g.name,cost:g.price,mini:!!g.mini,time:Date.now()});save(d,g.name+'と交換したよ！','🎉')
  })
@@ -511,12 +511,12 @@ function exchange(i){
 function edit(i){let e=data[kid].log[i];if(e.cost)return modal('交換を取り消す？','<p>'+receipt(e)+'　'+spent(e)+'が戻ります</p>','取り消す',d=>{d.log.splice(i,1);save(d,spent(e)+'を戻したよ')});let unit=e.unit||activities(data[kid])[e.a]?.[1]||1,award=e.award||1;modal('記録の編集',(e.a<0?num('qty','スタンプ数',e.n):num('qty',(e.task||activities(data[kid])[e.a][0])+'（'+activities(data[kid])[e.a][2]+'）',quantity(e),unit*999,unit)+'<p>記録時の条件　'+unit+activities(data[kid])[e.a][2]+'で ★ '+award+'個</p>')+'<button type="button" id="del">この記録を削除</button><p></p>','保存',d=>{let q=+$('qty').value;d.log[i].n=q/unit*award;if(e.a>=0)d.log[i].amount=q;save(d,'更新したよ')});$('del').onclick=()=>{if(confirm('この記録を削除しますか？')){let d=copyData(data[kid]);d.log.splice(i,1);save(d,'削除しました')}}}
 let audioCtx
 function soundSettings(d){
- return '<div class="sounds"><label class="row">効果音<input id="soundOn" type="checkbox" role="switch" onchange="toggleSound()" '+(d.sound?'checked':'')+'></label><div id="samples" '+(d.sound?'':'hidden')+'><label>音量 <output id="volumeText">'+(d.volume??40)+'%</output><input id="volume" type="range" min="5" max="100" step="5" value="'+(d.volume??40)+'" oninput="document.getElementById(&quot;volumeText&quot;).textContent=this.value+&quot;%"></label><small>タップして試し聴き</small><div class="row">'+['スタンプ','チケット','交換'].map((s,i)=>'<button type="button" onclick="previewEffect('+i+')">'+s+'</button>').join('')+'</div></div><small id="audioMsg" role="status"></small></div>'
+ return '<div class="sounds"><label class="row">効果音<input id="soundOn" type="checkbox" role="switch" onchange="toggleSound()" '+(d.sound?'checked':'')+'></label><div id="samples" '+(d.sound?'':'hidden')+'><label>音量 <output id="volumeText">'+(d.volume??40)+'%</output><input id="volume" type="range" min="5" max="100" step="5" value="'+(d.volume??40)+'" oninput="document.getElementById(&quot;volumeText&quot;).textContent=this.value+&quot;%"></label><small>タップして試し聴き</small><div class="row">'+['スタンプ','コイン・チケット','交換'].map((s,i)=>'<button type="button" onclick="previewEffect('+i+')">'+s+'</button>').join('')+'</div></div><small id="audioMsg" role="status"></small></div>'
 }
 function toggleSound(){$('samples').hidden=!$('soundOn').checked}
 function previewEffect(i){if($('soundOn').checked)playEffect(i,+$('volume').value,true)}
 function eventSound(d,icon){
- const i=icon==='🎁'?1:['⭐','🎟️','🎉'].indexOf(icon)
+ const i=icon==='🪙'?1:['⭐','🎫','🎉'].indexOf(icon)
  if(d.sound&&i>=0)playEffect(i,d.volume??40)
 }
 async function playEffect(i,volume,preview=false){
@@ -587,7 +587,7 @@ function profile(editing=false){
  if(!editing&&data.length>=6)return
  $('box').close()
  let m=editing?data[kid]:{nick:'',avatar:animals.findIndex((_,i)=>!data.some(x=>x.avatar===i)),color:themes.findIndex((_,i)=>!data.some(x=>x.color===i))}
- let html='<label>名前（12文字まで）<input id="nickname" required maxlength="12" autocomplete="off" placeholder="例　ニックネーム" value="'+clean(m.nick)+'"></label><fieldset class="pets"><legend>キャラクター</legend>'+animals.map((a,i)=>'<label><input type="radio" name="avatar" aria-label="'+a+'" value="'+i+'" '+(i===m.avatar?'checked':'')+'><span>'+portrait(i)+'</span></label>').join('')+'</fieldset><fieldset><legend>テーマカラー</legend>'+themes.map((t,i)=>'<label><input type="radio" name="theme" value="'+i+'" '+(i===m.color?'checked':'')+'><span aria-label="'+['ピンク','むらさき','ミント','オレンジ','ブルー','黄緑'][i]+'" style="color:'+t[2]+'">●</span></label>').join('')+'</fieldset><small id="warning" role="alert">'+(editing?'これまでの記録はそのまま残ります。':'スタンプ0個、チケット0枚からスタート！')+'</small>'
+ let html='<label>名前（12文字まで）<input id="nickname" required maxlength="12" autocomplete="off" placeholder="例　ニックネーム" value="'+clean(m.nick)+'"></label><fieldset class="pets"><legend>キャラクター</legend>'+animals.map((a,i)=>'<label><input type="radio" name="avatar" aria-label="'+a+'" value="'+i+'" '+(i===m.avatar?'checked':'')+'><span>'+portrait(i)+'</span></label>').join('')+'</fieldset><fieldset><legend>テーマカラー</legend>'+themes.map((t,i)=>'<label><input type="radio" name="theme" value="'+i+'" '+(i===m.color?'checked':'')+'><span aria-label="'+['ピンク','むらさき','ミント','オレンジ','ブルー','黄緑'][i]+'" style="color:'+t[2]+'">●</span></label>').join('')+'</fieldset><small id="warning" role="alert">'+(editing?'これまでの記録はそのまま残ります。':'スタンプ0個、コイン0枚、チケット0枚からスタート！')+'</small>'
  if(editing&&data.length>1)html+='<button type="button" class="remove" onclick="removeMember()">このメンバーを削除</button>'
  modal(editing?'メンバーを編集':'メンバーを追加',html,editing?'保存する':'追加する',d=>{
  const f=$('box').firstChild.elements
@@ -607,7 +607,7 @@ function updateMember(editing,nick,avatar,color){
 function removeMember(){
  if(data.length<=1)return
  $('box').close()
- modal('メンバーを削除','<p>'+memberName(kid)+'のスタンプ、チケット、履歴、設定もすべて削除されます。元には戻せません。</p>','削除する',()=>{
+ modal('メンバーを削除','<p>'+memberName(kid)+'のスタンプ、コイン、チケット、履歴、設定もすべて削除されます。元には戻せません。</p>','削除する',()=>{
  data.splice(kid,1);kid=0;page=0;save(data[0],'削除しました')
  })
 }
@@ -618,3 +618,4 @@ function reset(){
 bootFamily();restoreMembers();render()
 if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>show('オフラインの準備ができませんでした'))
 </script></body></html>
+
