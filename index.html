@@ -1,6 +1,23 @@
 <!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./apple-touch-icon.png"><link rel="icon" href="./icon-192.png"><meta name="theme-color" content="#ffe5eb"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ぺたっと！"><title>ぺたっと！ コインとチケット</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#fff9f4;color:#402e43;font:16px/1.55 "Hiragino Maru Gothic ProN",sans-serif;--ink:#aa385a;--soft:#ffe4ea;--pop:#eb5774}main{width:min(100%,510px);margin:auto;padding:20px 15px 60px}header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:8px}header{font-size:24px;color:var(--ink);font-weight:900}small{font-size:13px;color:#715e6b}button,input,select{font:inherit;color:inherit;border:0;border-radius:14px;padding:10px;background:white;min-height:44px;max-width:100%}button{font-weight:bold;cursor:pointer;color:var(--ink)}button:active{transform:scale(.96)}nav{margin:14px 0}nav button{flex:1;background:transparent;font-size:15px;padding:9px 3px}button.on,.primary{background:var(--ink);color:white}section,dialog{background:white;border-radius:24px;padding:18px;border:1px solid #f3e5df;box-shadow:0 5px 0 #502b4409}section{text-align:center}h2{font-size:19px;margin:10px 0}h3{font-size:16px;margin:0}.ticket{background:var(--soft);color:var(--ink);padding:12px 18px;border-radius:12px;mask:radial-gradient(circle 9px at 0 50%,transparent 95%,black),radial-gradient(circle 9px at 100% 50%,transparent 95%,black);mask-composite:intersect}.ticket b{font-size:25px;border-left:2px dashed #ffffff;padding-left:14px}.grid{display:grid;grid-template-columns:repeat(5, minmax(0,1fr));gap:6px;margin:14px auto;max-width:340px}.grid i{display:grid;place-items:center;aspect-ratio:1;background:#f6f2ef;border-radius:50%;font-style:normal;color:#b6a7a5;font-size:20px}.grid .yes{background:var(--soft);color:var(--pop);box-shadow:inset 0 0 0 2px var(--pop);transform:rotate(-10deg)}article{padding:12px;margin:8px 0;border-radius:18px;background:white;text-align:left}article button,dialog button,select,input{background:var(--soft)}button:disabled{opacity:.52;cursor:default}dialog{width:min(92%,405px)}dialog::backdrop{background:#30162b66}label{display:block;margin:10px 0}input{width:100%}footer{text-align:center;margin-top:22px}#note{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);background:#402e43;color:white;border-radius:18px;padding:12px 20px;width:max-content;max-width:94%;pointer-events:none;z-index:5}#note:empty{display:none}em{font-style:normal;font-size:26px;position:fixed;left:50%;top:45%;pointer-events:none;z-index:4}p{margin:8px 0}
+/* Reward markers */
+.goldCoin{display:inline-block;position:relative;vertical-align:-.17em;width:1.22em;height:1.22em;border-radius:50%;box-sizing:border-box;background:linear-gradient(140deg,#fff595 5%,#ffdc29 42%,#ffad00 85%);border:1px solid #c37900;box-shadow:inset 0 0 0 .09em #ffec63,0 .09em 0 #bd6600}
+.goldCoin:before,.goldCoin:after{content:"";position:absolute}
+.goldCoin:before{inset:11%;border-radius:50%;background:linear-gradient(145deg,#ed8c00,#ffc000 60%,#ffd73b);box-shadow:inset 0 .07em .08em #b76700}
+.goldCoin:after{inset:19%;background:#fff8ad;clip-path:polygon(50% 0,64% 32%,100% 37%,74% 62%,81% 100%,50% 81%,19% 100%,26% 62%,0 37%,36% 32%)}
+.grid .prize{position:absolute;display:flex;align-items:center;justify-content:center;right:-10%;bottom:-6%;font:normal clamp(12px,5.3cqw,17px)/1 sans-serif;pointer-events:none;filter:drop-shadow(0 0 1px white)}
+.grid .yes .prize{right:0;bottom:3%}
+.grid .prize.duo{right:-13%;bottom:-13%;font-size:clamp(11px,4.7cqw,15px)}
+.grid .yes .prize.duo{right:0;bottom:0}
+.pinkPass{display:inline-block;vertical-align:-.16em;width:1.64em;height:1.13em;position:relative;background:linear-gradient(120deg,#ffabc9,#f66097);border:1px solid #bb3666;box-shadow:inset 0 0 0 .08em #ffdaea;border-radius:.2em;transform:rotate(-9deg);mask:radial-gradient(circle .13em at 0 50%,transparent 92%,black) left/51% 100% no-repeat,radial-gradient(circle .13em at 100% 50%,transparent 92%,black) right/51% 100% no-repeat}
+.pinkPass:before{content:"";position:absolute;inset:10% 36% 10% 12%;background:linear-gradient(145deg,#fff9a6,#ffe12b 55%,#ffac00);clip-path:polygon(50% 0,64% 32%,100% 37%,74% 62%,81% 100%,50% 81%,19% 100%,26% 62%,0 37%,36% 32%)}
+.pinkPass:after{content:"";position:absolute;right:20%;top:12%;height:76%;border-left:1px dashed white}
+.grid .prize.duo{bottom:-17%;right:-11%;gap:.04em}
+.grid .yes .prize.duo{bottom:-3%;right:0}
+.grid .duo .pinkPass{font-size:.94em}
+.ticket{background:#ffe4ef;color:#8e2950;box-shadow:inset 0 0 0 2px #ffadca}
+.ticket b{border-color:#ef91b1}
 </style>
 <style>
 body{--ink:#b4385b;--pop:#ee6684;--soft:#ffe5eb;background:radial-gradient(#eddcd4 1px,transparent 1.3px) 0 0/18px 18px,#fff8ee;color:#533743;font-family:ui-rounded,"Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif}
@@ -13,13 +30,13 @@ section{border:2px solid white;background:linear-gradient(var(--soft),#fff 75%);
 @media(max-width:355px){.badge{width:32px;height:34px;font-size:18px}.item{gap:5px}article{padding:8px}.ticket{padding:7px 12px}.hero svg{width:20%}.hero{gap:4px}}
 .grid{max-width:336px;gap:3px 7px;container-type:inline-size}
 .grid i{position:relative;min-width:0}
-.grid i span{position:absolute;inset:0;display:grid;place-items:center;font:800 clamp(13px,5.8cqw,19px)/1 ui-rounded,"Arial Rounded MT Bold",sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
-.grid i.yes span{color:#fff;margin-top:3%;text-shadow:0 1px 2px #56233150}
+.grid i>span{position:absolute;inset:0;display:grid;place-items:center;font:800 clamp(13px,5.8cqw,19px)/1 ui-rounded,"Arial Rounded MT Bold",sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.grid i.yes>span{color:#fff;margin-top:3%;text-shadow:0 1px 2px #56233150}
 .grid i.yes{color:var(--ink)}
 .grid i.yes:nth-child(5n){color:#ffc14e}
-.grid i.yes:nth-child(5n) span{color:#6e380e;text-shadow:none}
+.grid i.yes:nth-child(5n)>span{color:#6e380e;text-shadow:none}
 .grid i.empty:not(.yes){color:#a39392;margin:9%;background:#fffcf8}
-.grid i.empty span{font-weight:600;font-size:clamp(12px,5cqw,16px)}
+.grid i.empty>span{font-weight:600;font-size:clamp(12px,5cqw,16px)}
 .calendar{padding:12px 9px 5px;background:white}
 .calendar>.row{padding:0 6px}.calendar>.row button{background:var(--soft);font:700 26px/1 sans-serif;padding:0;width:44px}
 .calendar h3{font-size:19px}.totals{display:flex;justify-content:space-around;align-items:center;background:var(--soft);border-radius:18px;margin:12px 2px;padding:12px 0;font-weight:bold;font-size:14px;color:var(--ink)}
@@ -295,12 +312,33 @@ function balance(d){
  }
  return {stars,tickets,mini,progress}
 }
+const pinkPass='<span class="pinkPass" aria-hidden="true"></span>'
+const goldCoin='<span class="goldCoin" aria-hidden="true"></span>'
 function miniCard(d){
  const {mini,progress}=balance(d)
- return '<button class="minicard" onclick="page=1;render()"><strong>🪙 コイン　'+mini+'枚</strong><small>あと'+(5-progress)+'個でコイン1枚</small></button>'
+ return '<button class="minicard" onclick="page=1;render()"><strong>'+goldCoin+' コイン　'+mini+'枚</strong><small>あと'+(5-progress)+'個でコイン1枚</small></button>'
 }
-function show(msg){clearTimeout(timer);$('note').textContent=msg;timer=setTimeout(()=>$('note').textContent='',2700)}
-function celebrate(icon){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;for(let i=0;i<16;i++){let p=document.createElement('em');p.textContent=icon==='🎫'?['👏','🎊','✨','🎫'][i%4]:icon;document.body.append(p);let a=i*Math.PI/8;p.animate([{transform:'scale(.3)'},{transform:'translate('+Math.cos(a)*145+'px,'+Math.sin(a)*160+'px) rotate(70deg)',opacity:0}],{duration:950}).onfinish=()=>p.remove()}}
+function show(msg){
+ clearTimeout(timer)
+ const note=$('note')
+ note.replaceChildren(...String(msg??'').split(/(🪙|🎫)/u).map(part=>{
+  if(part!=='🪙'&&part!=='🎫')return part
+  const mark=document.createElement('span')
+  mark.className=part==='🪙'?'goldCoin':'pinkPass'
+  mark.setAttribute('aria-hidden','true')
+  return mark
+ }))
+ timer=setTimeout(()=>note.textContent='',String(msg).includes('🎫')?3600:2700)
+}
+function celebrate(icon){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;if(icon==='🎫'){
+ for(let j=0;j<54;j++){
+ const bit=document.createElement('em')
+ bit.style.cssText='top:-20px;left:'+Math.random()*98+'%;width:7px;height:12px;border-radius:2px;background:'+['#ff76a5','#ffbe24','#58cbb7','#a58aff','#60bbfc'][j%5]
+ document.body.append(bit)
+ bit.animate([{transform:'translateY(0)'},{transform:'translate('+((Math.random()-.5)*130)+'px,105vh) rotate(580deg) rotateX(730deg)'}],{duration:1400+Math.random()*900,delay:Math.random()*520}).onfinish=()=>bit.remove()
+ }
+ }
+ for(let i=0;i<16;i++){let p=document.createElement('em');if(icon==='🎫'&&i%4===3)p.innerHTML=pinkPass;else if(icon==='🪙')p.innerHTML=goldCoin;else p.textContent=icon==='🎫'?['👏','🎊','✨','⭐'][i%4]:icon;document.body.append(p);let a=i*Math.PI/8;p.animate([{transform:'scale(.3)'},{transform:'translate('+Math.cos(a)*145+'px,'+Math.sin(a)*160+'px) rotate(70deg)',opacity:0}],{duration:950}).onfinish=()=>p.remove()}}
 function save(d,msg,icon){if(!balance(d)){alert('交換済みのごほうびに必要な分が足りなくなるよ。先に履歴から交換を取り消してね。');return}
  data[kid]=d;try{persistFamily(JSON.stringify(data))}catch{problem='保存できませんでした。今すぐバックアップを保存してね。';syncStatus();alert(problem);$('box').close();render();return}$('box').close();render();show(msg);if(icon){eventSound(d,icon);celebrate(icon)}}
 function icon(id){return '<svg aria-hidden="true" viewBox="0 0 '+(id==='star'?'56 56':'100 96')+'"><use href="#'+id+'"/></svg>'}
@@ -384,11 +422,15 @@ function amountStep(mult){
 }
 function earn(i){if($('box').open)$('box').close();if(removed(data[kid],i))return;let [a,,u]=activities(data[kid])[i],[n,r]=rules(data[kid])[i];modal(a,'<label for="amount">まとめて入力（'+u+'）</label><div class="stepper"><button type="button" aria-label="減らす" onclick="amountStep(-1)">−</button><input id="amount" type="number" inputmode="numeric" min="'+n+'" step="'+n+'" max="'+(n*999)+'" value="'+n+'" required><button type="button" aria-label="増やす" onclick="amountStep(1)">＋</button></div>'+'<small>'+summary(data[kid],i)+'</small><p id="calc"></p><button type="button" class="change" onclick="$(\'box\').close();condition('+i+')">条件を編集</button><p></p>','スタンプを押す',d=>{let amount=+$('amount').value;if(!Number.isInteger(amount)||amount<n||amount>n*999||amount%n){$('calc').textContent=n+u+'ずつ、'+(n*999)+u+'まで入力してね';return}let q=amount/n*r,b=balance(d);d.log.push({a:i,n:q,amount,unit:n,award:r,time:Date.now(),...(i>=acts.length?{task:a}: {})});let after=balance(d),diff=after.tickets-b.tickets,bonus=after.mini-b.mini
 let msg=diff?'👏 おめでとう！\n🎫 チケット'+diff+'枚ゲット！':'★ '+q+'個 押したよ！'
-if(bonus)msg+='\n🪙 コイン ＋'+bonus+'枚！'
+if(bonus)msg+='\n🪙 コイン'+(diff?'も':'')+bonus+'枚ゲット！'
 save(d,msg,diff?'🎫':bonus?'🪙':'⭐')});$('amount').oninput=()=>$('calc').textContent=$('amount').validity.valid?'★ '+$('amount').value/n*r+'個':n+u+'ずつ入力してね';$('amount').oninput()}
 function quantity(e){return e.amount??e.n*acts[e.a][1]}
 function recorded(e){return e.a<0?'おためし':(e.task||activities(data[kid])[e.a][0])+' '+quantity(e)+activities(data[kid])[e.a][2]}
-function stamp(n,on){return '<i class="'+(on?'yes':'empty')+'">'+(on?icon('star'):'')+'<span>'+n+'</span></i>'}
+function stamp(n,on,coin,ticket){
+ const name=[coin?'コイン1枚':'',ticket?'チケット1枚':''].filter(Boolean).join('と')
+ const prize=name?'<strong class="prize'+(coin&&ticket?' duo':'')+'" title="'+n+'個で'+name+'">'+(coin?goldCoin:'')+(ticket?pinkPass:'')+'</strong>':''
+ return '<i class="'+(on?'yes':'empty')+'">'+(on?icon('star'):'')+'<span>'+n+'</span>'+prize+'</i>'
+}
 function monthStart(date=new Date()){return new Date(date.getFullYear(),date.getMonth(),1)}
 let viewing=monthStart(), picked=new Date().getDate()
 function moveMonth(step){
@@ -432,15 +474,15 @@ function calendar(d){
  html+='<p><small>交換した分も含みます。'+(d.sample?'おためしの25個は除きます。':'')+'</small></p></section><h2>'+month+'月のがんばり</h2>'
  return html+activities(d).map(([a,,u],i)=>removed(d,i)&&!counts[i].stars&&!(current&&week[i])?'':row(a,month+'月 '+counts[i].qty+u+'　★ '+counts[i].stars+'個'+(current?'　今週 '+week[i]+u:''))).join('')
 }
-function render(){$('card').hidden=page===2;let d=data[kid],{stars,tickets}=balance(d);let [ink,soft,pop]=themes[d.color??kid];document.body.style.cssText='--ink:'+ink+';--soft:'+soft+';--pop:'+pop;
+function render(){$('card').hidden=page===2;let d=data[kid],{stars,tickets,progress}=balance(d);let [ink,soft,pop]=themes[d.color??kid];document.body.style.cssText='--ink:'+ink+';--soft:'+soft+';--pop:'+pop;
 memberBar();nav('tabs',tabs,page,'page');
-$('card').innerHTML='<button class="row ticket" onclick="page=1;render()"><strong>🎫 チケット</strong><b>'+tickets+' 枚</b></button>'+miniCard(d)+'<div class="hero">'+portrait(d.avatar)+'<div><h2>あと <b>'+(d.goal-stars)+'</b> 個でチケット1枚！</h2><small>スタンプ　'+stars+' / '+d.goal+' 個</small></div></div>'+(page===0?'<div class="grid" role="button" tabindex="0" aria-label="スタンプを押す項目を選ぶ" onclick="pickActivity()" onkeydown="if(event.keyCode===13||event.keyCode===32){event.preventDefault();pickActivity()}">'+Array.from({length:d.goal},(_,i)=>stamp(i+1,i<stars)).join('')+'</div><small class="hint">マスをタップしてスタンプを押す</small>':'');
+$('card').innerHTML='<button class="row ticket" onclick="page=1;render()"><strong>'+pinkPass+' チケット</strong><b>'+tickets+' 枚</b></button>'+miniCard(d)+'<div class="hero">'+portrait(d.avatar)+'<div><h2>あと <b>'+(d.goal-stars)+'</b> 個でチケット1枚！</h2><small>スタンプ　'+stars+' / '+d.goal+' 個</small></div></div>'+(page===0?'<div class="grid" role="button" tabindex="0" aria-label="スタンプを押す項目を選ぶ" onclick="pickActivity()" onkeydown="if(event.keyCode===13||event.keyCode===32){event.preventDefault();pickActivity()}">'+Array.from({length:d.goal},(_,i)=>stamp(i+1,i<stars,(i+1-stars+progress)%5===0,i+1===d.goal)).join('')+'</div><small class="hint">マスをタップしてスタンプを押す</small>':'');
 let s='';
 if(page===0)s=activities(d).map(([a],i)=>removed(d,i)?'':row(a,summary(d,i),'earn('+i+')','＋ 押す')).join('')||'<section>「条件を編集」から、使う条件を戻してね。</section>';
 if(page===0)s='<button type="button" class="addtask" onclick="addCondition()">＋ 条件を追加</button>'+s
 if(page===1)s=shop(d,tickets);
 if(page===2)s=calendar(d)
-if(page===3)s=d.log.map((e,i)=>row(e.cost?receipt(e)+(e.mini?' 🪙 コイン −'+e.cost+'枚':' 🎫 チケット −'+e.cost+'枚'):recorded(e)+' ★'+e.n,new Date(e.time).toLocaleString('ja-JP'),'edit('+i+')',e.cost?'取消':'編集')).reverse().join('')||'まだ履歴がありません';
+if(page===3)s=d.log.map((e,i)=>row(e.cost?receipt(e)+(e.mini?' '+goldCoin+' コイン −'+e.cost+'枚':' '+pinkPass+' チケット −'+e.cost+'枚'):recorded(e)+' ★'+e.n,new Date(e.time).toLocaleString('ja-JP'),'edit('+i+')',e.cost?'取消':'編集')).reverse().join('')||'まだ履歴がありません';
 $('list').innerHTML='<div class="row heading"><h2>'+['今日のがんばり','ごほうび交換所','月のふりかえり','これまでの履歴'][page]+'</h2>'+(page===0?'<button onclick="choose()">✎ 条件を編集</button>':page===1?'<button onclick="manageGifts()">✎ ごほうびを編集</button>':page===2?'<button onclick="moveMonth(0)">今月</button>':'')+'</div>'+s}
 function copyData(d){return JSON.parse(JSON.stringify(d))}
 function modal(title,body,ok,fn){let b=$('box');b.innerHTML='<form><h2>'+title+'</h2>'+body+'<div class="row"><button type="button" onclick="$(\'box\').close()">やめる</button><button type="submit" class="primary">'+ok+'</button></div></form>';const f=b.firstChild;function apply(){if(b.firstChild!==f)return;fn(copyData(data[kid]))}f.onsubmit=e=>{e.preventDefault();apply()};if(ok==='スタンプを押す'&&f.querySelector){const submit=f.querySelector('.primary');submit.type='button';submit.onclick=apply}b.showModal()}
@@ -451,7 +493,7 @@ function rewards(d){
  if(d.miniReady||list.some(g=>g.mini))return list
  return [...list,{icon:'💖',name:'好きなシール1枚',price:1,mini:true},{icon:'🎵',name:'好きな曲を1曲選ぶ',price:1,mini:true}]
 }
-function giftCost(g){return g.mini?'🪙 コイン '+g.price+'枚':'🎫 チケット '+g.price+'枚'}
+function giftCost(g){return g.mini?goldCoin+' コイン '+g.price+'枚':pinkPass+' チケット '+g.price+'枚'}
 function spent(e){return e.mini?'コイン '+e.cost+'枚':'チケット '+e.cost+'枚'}
 function labelGift(g){return g.icon+' '+clean(g.name)}
 function receipt(e){return clean(e.title??gifts[e.g])}
@@ -465,7 +507,7 @@ function shop(d,tickets){
    return row(labelGift(g),giftCost(g),'exchange('+i+')',missing<=0?'交換する':mini?'スタンプあと'+(missing*5-b.progress)+'個':'あと'+missing+'枚',missing>0)
   }).join('')||'<button onclick="changeGift(-1,'+mini+')">＋ ごほうびを追加</button>'
  }
- return '<p class="miniIntro">スタンプ5個ごとにコイン1枚。交換しても、チケットまでのスタンプは減らないよ。</p><h3 class="miniTitle">🪙 コインで交換</h3>'+group(true)+'<h3 class="miniTitle">🎫 チケットで交換</h3>'+group(false)
+ return '<p class="miniIntro">スタンプ5個ごとにコイン1枚。交換しても、チケットまでのスタンプは減らないよ。</p><h3 class="miniTitle">'+goldCoin+' コインで交換</h3>'+group(true)+'<h3 class="miniTitle">'+pinkPass+' チケットで交換</h3>'+group(false)
 }
 function manageGifts(){
  $('box').close()
@@ -511,12 +553,12 @@ function exchange(i){
 function edit(i){let e=data[kid].log[i];if(e.cost)return modal('交換を取り消す？','<p>'+receipt(e)+'　'+spent(e)+'が戻ります</p>','取り消す',d=>{d.log.splice(i,1);save(d,spent(e)+'を戻したよ')});let unit=e.unit||activities(data[kid])[e.a]?.[1]||1,award=e.award||1;modal('記録の編集',(e.a<0?num('qty','スタンプ数',e.n):num('qty',(e.task||activities(data[kid])[e.a][0])+'（'+activities(data[kid])[e.a][2]+'）',quantity(e),unit*999,unit)+'<p>記録時の条件　'+unit+activities(data[kid])[e.a][2]+'で ★ '+award+'個</p>')+'<button type="button" id="del">この記録を削除</button><p></p>','保存',d=>{let q=+$('qty').value;d.log[i].n=q/unit*award;if(e.a>=0)d.log[i].amount=q;save(d,'更新したよ')});$('del').onclick=()=>{if(confirm('この記録を削除しますか？')){let d=copyData(data[kid]);d.log.splice(i,1);save(d,'削除しました')}}}
 let audioCtx
 function soundSettings(d){
- return '<div class="sounds"><label class="row">効果音<input id="soundOn" type="checkbox" role="switch" onchange="toggleSound()" '+(d.sound?'checked':'')+'></label><div id="samples" '+(d.sound?'':'hidden')+'><label>音量 <output id="volumeText">'+(d.volume??40)+'%</output><input id="volume" type="range" min="5" max="100" step="5" value="'+(d.volume??40)+'" oninput="document.getElementById(&quot;volumeText&quot;).textContent=this.value+&quot;%"></label><small>タップして試し聴き</small><div class="row">'+['スタンプ','コイン・チケット','交換'].map((s,i)=>'<button type="button" onclick="previewEffect('+i+')">'+s+'</button>').join('')+'</div></div><small id="audioMsg" role="status"></small></div>'
+ return '<div class="sounds"><label class="row">効果音<input id="soundOn" type="checkbox" role="switch" onchange="toggleSound()" '+(d.sound?'checked':'')+'></label><div id="samples" '+(d.sound?'':'hidden')+'><label>音量 <output id="volumeText">'+(d.volume??40)+'%</output><input id="volume" type="range" min="5" max="100" step="5" value="'+(d.volume??40)+'" oninput="document.getElementById(&quot;volumeText&quot;).textContent=this.value+&quot;%"></label><small>タップして試し聴き</small><div class="row">'+['スタンプ','コイン','交換','チケット'].map((s,i)=>'<button type="button" onclick="previewEffect('+i+')">'+s+'</button>').join('')+'</div></div><small id="audioMsg" role="status"></small></div>'
 }
 function toggleSound(){$('samples').hidden=!$('soundOn').checked}
 function previewEffect(i){if($('soundOn').checked)playEffect(i,+$('volume').value,true)}
 function eventSound(d,icon){
- const i=icon==='🪙'?1:['⭐','🎫','🎉'].indexOf(icon)
+ const i=icon==='🪙'?1:['⭐','','🎉','🎫'].indexOf(icon)
  if(d.sound&&i>=0)playEffect(i,d.volume??40)
 }
 async function playEffect(i,volume,preview=false){
@@ -543,12 +585,27 @@ async function playEffect(i,volume,preview=false){
   pop(t,hz*2.01,hz*2,len*.56,level*.23)
   pop(t+.012,hz*3.03,hz*3,len*.28,level*.07)
  }
- if(i===1){
+ if(i===1||i===3){
   pop(0,420,840,.12,.12)
   chime(.025,659.25,.37,.23)
   chime(.139,880,.42,.21)
   chime(.238,1108.73,.77,.21)
   chime(.28,1318.51,.62,.075)
+ }
+ if(i===3){
+  // Overlapping short noise bursts simulate a small group clapping.
+  const rate=c.sampleRate,buf=c.createBuffer(1,Math.ceil(rate*2.2),rate),wave=buf.getChannelData(0)
+  for(let person=0;person<10;person++){
+   for(let at=.12+Math.random()*.32;at<1.76;at+=.18+Math.random()*.19){
+    const gain=(.08+Math.random()*.10)*Math.min(1,(1.9-at)*2)
+    const start=Math.floor(at*rate)
+    for(let k=0;k<rate*.12;k++)wave[start+k]+=(Math.random()*2-1)*gain*Math.exp(-k/(rate*.022))
+   }
+  }
+  const src=c.createBufferSource(),filter=c.createBiquadFilter(),v=c.createGain()
+  src.buffer=buf;filter.type='bandpass';filter.frequency.value=1450;filter.Q.value=.65
+  v.gain.value=volume/100;src.connect(filter);filter.connect(v);v.connect(c.destination)
+  src.onended=()=>{src.disconnect();filter.disconnect();v.disconnect()};src.start(now)
  }
  if(i===2){
   pop(0,260,570,.18,.14)
@@ -618,4 +675,5 @@ function reset(){
 bootFamily();restoreMembers();render()
 if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>show('オフラインの準備ができませんでした'))
 </script></body></html>
+
 
